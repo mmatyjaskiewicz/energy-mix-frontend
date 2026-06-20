@@ -1,1 +1,27 @@
-<h1>Hello World!</h1>
+<div class="page">
+
+  <header class="header">
+    <h1>Energy Mix Dashboard</h1>
+    <p></p>
+  </header>
+
+  <section class="charts-container">
+    @for (mix of energyMixes; track mix.date) {
+      <div class="chart-card">
+
+        <div class="card-header">
+          <h2>{{ mix.date }}</h2>
+
+          <div class="clean-energy">
+            <span class="label">Clean Energy</span>
+            <span class="value">{{ mix.cleanEnergyPercentage }}%</span>
+          </div>
+        </div>
+
+        <canvas [id]="'chart' + $index"></canvas>
+
+      </div>
+    }
+  </section>
+
+</div>
