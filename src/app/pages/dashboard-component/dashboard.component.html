@@ -24,4 +24,49 @@
     }
   </section>
 
+  <section class="charging-window-container">
+
+    <div class="charging-window-card">
+
+      <h2>Optimal Charging Window</h2>
+
+      <div class="form-group">
+        <label for="hours">Charging duration (hours)</label>
+        <input id="hours" type="number" min="1" max="6" value="1" [(ngModel)]="hours">
+      </div>
+
+      <button (click)="findChargingWindow()">Find Best Window</button>
+
+      @if (chargingWindow) {
+        <div class="result-card">
+
+          <h3>Best Charging Window</h3>
+
+          <p>
+            <strong>Start:</strong>
+            {{ chargingWindow.start | date:'dd.MM.yyyy HH:mm' }}
+          </p>
+
+          <p>
+            <strong>End:</strong>
+            {{ chargingWindow.end | date:'dd.MM.yyyy HH:mm' }}
+          </p>
+
+          <p>
+            <strong>Clean Energy:</strong>
+            {{ chargingWindow.averageCleanEnergyPercentage }}%
+          </p>
+
+        </div>
+      }
+
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+    </div>
+
+  </section>
 </div>

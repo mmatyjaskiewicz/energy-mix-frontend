@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
 import { EnergyMixResponse } from '../../interfaces/energy-mix-response.interface';
 import { EnergyMixService } from '../../services/energy-mix.service';
+import {ChargingWindowResponse} from '../../interfaces/charging-window-response.interface';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [ CommonModule ],
+  imports: [ CommonModule, FormsModule ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css'],
 })
@@ -15,6 +17,12 @@ import { EnergyMixService } from '../../services/energy-mix.service';
 export class DashboardComponent {
 
   energyMixes: EnergyMixResponse[] = [];
+
+  hours = 1;
+
+  chargingWindow?: ChargingWindowResponse;
+
+  errorMessage = '';
 
   constructor(private energyMixService: EnergyMixService, private cdr: ChangeDetectorRef) { }
 
@@ -27,7 +35,6 @@ export class DashboardComponent {
   }
 
   private createCharts(): void {
-
     setTimeout(() => {
       this.energyMixes.forEach((mix, index) => {
 
@@ -57,5 +64,26 @@ export class DashboardComponent {
 
       });
     });
+  }
+
+  findChargingWindow(): void {
+
+    this.errorMessage = '';
+
+    this.energyMixService
+      .getChargingWindow(this.hours)
+      .subscribe({
+        next: response => {
+          this.chargingWindow = response;
+          this.cdr.detectChanges();
+
+          console.log(response);
+        },
+        error: error => {
+          this.errorMessage = error.error;
+          this.cdr.detectChanges();
+          console.error(error);
+        }
+      });
   }
 }
