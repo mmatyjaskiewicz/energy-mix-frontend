@@ -2,36 +2,17 @@
 
   <header class="header">
     <h1>Energy Mix Dashboard</h1>
-    <p></p>
   </header>
 
-  <section class="charts-container">
-    @for (mix of energyMixes; track mix.date) {
-      <div class="chart-card">
-
-        <div class="card-header">
-          <h2>{{ mix.date }}</h2>
-
-          <div class="clean-energy">
-            <span class="label">Clean Energy</span>
-            <span class="value">{{ mix.cleanEnergyPercentage }}%</span>
-          </div>
-        </div>
-
-        <canvas [id]="'chart' + $index"></canvas>
-      </div>
-    }
-  </section>
-
   <section class="charging-window-container">
-
     <div class="charging-window-card">
 
       <h2>Optimal Charging Window</h2>
 
       <div class="form-group">
         <label for="hours">Charging duration (hours)</label>
-        <input id="hours" type="number" min="1" max="6" value="1" [(ngModel)]="hours">
+
+        <input id="hours" type="number" min="1" max="6" [(ngModel)]="hours">
       </div>
 
       <button (click)="findChargingWindow()">Find Best Window</button>
@@ -66,8 +47,33 @@
       }
 
     </div>
-
   </section>
 
+  <section class="charts-container">
+
+    @for (mix of energyMixes; track mix.date) {
+
+      <div class="chart-card">
+
+        <div class="card-header">
+
+          <h2>{{ mix.date | date:'dd.MM.yyyy' }}</h2>
+
+          <div class="clean-energy">
+            <span class="label">Clean Energy</span>
+            <span class="value">{{ mix.cleanEnergyPercentage }}%</span>
+          </div>
+
+        </div>
+
+        <div class="chart-wrapper">
+          <canvas [id]="'chart' + $index"></canvas>
+        </div>
+
+      </div>
+
+    }
+
+  </section>
 
 </div>

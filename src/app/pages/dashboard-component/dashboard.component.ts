@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
 import { EnergyMixResponse } from '../../interfaces/energy-mix-response.interface';
 import { EnergyMixService } from '../../services/energy-mix.service';
-import {ChargingWindowResponse} from '../../interfaces/charging-window-response.interface';
+import { ChargingWindowResponse } from '../../interfaces/charging-window-response.interface';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -76,7 +76,6 @@ export class DashboardComponent {
         next: response => {
           this.chargingWindow = response;
           this.cdr.detectChanges();
-
           console.log(response);
         },
         error: error => {
