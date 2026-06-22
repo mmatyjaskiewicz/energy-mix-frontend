@@ -1,59 +1,55 @@
-# EnergyMixFrontend
+# Energy Mix Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+Energy Mix Dashboard is an Angular application that visualizes electricity generation forecasts and helps users find the most environmentally friendly time window for charging an electric vehicle.
 
-## Development server
+The application consumes data from the Energy Mix API and presents it through interactive charts and a modern user interface.
 
-To start a local development server, run:
+## Features
 
-```bash
-ng serve
-```
+- Energy mix visualization using pie charts
+- Clean energy percentage overview
+- Optimal EV charging window finder
+- Error handling and validation
+- Responsive layout
+- Dark modern UI
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Tech Stack
 
-## Code scaffolding
+- Angular 21
+- TypeScript
+- RxJS
+- Chart.js
+- HTML
+- CSS
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Application Features
 
-```bash
-ng generate component component-name
-```
+### Energy Mix Dashboard
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Displays daily electricity generation forecasts and visualizes energy sources such as:
 
-```bash
-ng generate --help
-```
+- Wind
+- Solar
+- Hydro
+- Nuclear
+- Biomass
+- Fossil fuels
 
-## Building
+### Optimal Charging Window
 
-To build the project run:
+Users can specify a charging duration and receive:
 
-```bash
-ng build
-```
+- Recommended charging start time
+- Recommended charging end time
+- Average clean energy percentage
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Architecture
 
-## Running unit tests
+The frontend is built using:
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Standalone Components
+- Services
+- Interfaces
+- Environment Configuration
+- Angular Forms
+- HTTP Client
