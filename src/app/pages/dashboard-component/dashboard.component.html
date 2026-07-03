@@ -40,9 +40,9 @@
         </div>
       }
 
-      @if (errorMessage) {
+      @if (windowErrorMessage) {
         <div class="error-message">
-          {{ errorMessage }}
+          {{ windowErrorMessage }}
         </div>
       }
 
@@ -51,27 +51,43 @@
 
   <section class="charts-container">
 
-    @for (mix of energyMixes; track mix.date) {
+    @if (isLoading) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading energy data...</p>
+      </div>
+    }
 
-      <div class="chart-card">
+    @if(!isLoading) {
+      @for (mix of energyMixes; track mix.date) {
 
-        <div class="card-header">
+        <div class="chart-card">
 
-          <h2>{{ mix.date | date:'dd.MM.yyyy' }}</h2>
+          <div class="card-header">
 
-          <div class="clean-energy">
-            <span class="label">Clean Energy</span>
-            <span class="value">{{ mix.cleanEnergyPercentage }}%</span>
+            <h2>{{ mix.date | date:'dd.MM.yyyy' }}</h2>
+
+            <div class="clean-energy">
+              <span class="label">Clean Energy</span>
+              <span class="value">{{ mix.cleanEnergyPercentage }}%</span>
+            </div>
+
+          </div>
+
+          <div class="chart-wrapper">
+            <canvas [id]="'chart' + $index"></canvas>
           </div>
 
         </div>
 
-        <div class="chart-wrapper">
-          <canvas [id]="'chart' + $index"></canvas>
-        </div>
+      }
 
+    }
+
+    @if (energyMixErrorMessage) {
+      <div class="error-message">
+        {{ energyMixErrorMessage }}
       </div>
-
     }
 
   </section>

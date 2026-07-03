@@ -22,15 +22,29 @@ export class DashboardComponent {
 
   chargingWindow?: ChargingWindowResponse;
 
-  errorMessage = '';
+  windowErrorMessage = '';
+
+  energyMixErrorMessage = '';
+
+  isLoading = false;
 
   constructor(private energyMixService: EnergyMixService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
-    this.energyMixService.getEnergyMix().subscribe(data => {
-      this.energyMixes = data;
-      this.createCharts();
-      this.cdr.detectChanges();
+    this.isLoading = true;
+
+    this.energyMixService.getEnergyMix().subscribe({
+      next: (data: EnergyMixResponse[]) => {
+        this.energyMixes = data;
+        this.createCharts();
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.isLoading = false;
+        this.energyMixErrorMessage = 'Failed to load energy mix data.';
+        this.cdr.detectChanges();
+      }
     });
   }
 
@@ -41,7 +55,7 @@ export class DashboardComponent {
         const canvas = document.getElementById(`chart${index}`) as HTMLCanvasElement;
 
         if (!canvas) {
-          console.error(`chart${index} not found`);
+          console.error(`chart${index} not found.`);
           return;
         }
 
@@ -72,7 +86,7 @@ export class DashboardComponent {
 
   findChargingWindow(): void {
 
-    this.errorMessage = '';
+    this.windowErrorMessage = '';
 
     this.energyMixService
       .getChargingWindow(this.hours)
@@ -84,7 +98,7 @@ export class DashboardComponent {
         },
         error: error => {
           this.chargingWindow = undefined;
-          this.errorMessage = error.error.error ?? "Unexpected error";
+          this.windowErrorMessage = error.error.error ?? "Unexpected error.";
           this.cdr.detectChanges();
           console.error(error);
         }
