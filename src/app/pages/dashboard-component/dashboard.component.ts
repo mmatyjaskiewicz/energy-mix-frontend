@@ -56,7 +56,11 @@ export class DashboardComponent {
           options: {
             plugins: {
               legend: {
-                display: false
+                display: true,
+                position: 'left',
+                labels:{
+                  color: '#ffffff'
+                }
               }
             }
           }

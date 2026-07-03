@@ -16,10 +16,10 @@ export class EnergyMixService {
   constructor(private http: HttpClient) { }
 
   getEnergyMix(): Observable<EnergyMixResponse[]> {
-    return this.http.get<EnergyMixResponse[]>(`${environment.apiUrl}/energy-mix`);
+    return this.http.get<EnergyMixResponse[]>(`${this.apiUrl}/energy-mix`);
   }
 
   getChargingWindow(hours: number) {
-    return this.http.post<ChargingWindowResponse>(`${environment.apiUrl}/charging-window`, { hours: hours });
+    return this.http.post<ChargingWindowResponse>(`${this.apiUrl}/charging-window`, { hours: hours });
   }
 }
