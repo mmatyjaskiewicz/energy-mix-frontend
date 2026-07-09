@@ -11,8 +11,6 @@ import { environment } from '../../enviroments/enviroment';
 })
 
 export class EnergyMixService {
-  private apiUrl = 'http://localhost:5001/api/carbonintensity';
-
   constructor(private http: HttpClient) { }
 
   getEnergyMix(): Observable<EnergyMixResponse[]> {

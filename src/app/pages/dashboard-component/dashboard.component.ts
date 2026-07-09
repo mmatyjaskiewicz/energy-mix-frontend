@@ -98,7 +98,7 @@ export class DashboardComponent {
         },
         error: error => {
           this.chargingWindow = undefined;
-          this.windowErrorMessage = error.error.error ?? "Unexpected error.";
+          this.windowErrorMessage = error.error.error ?? "An unexpected error occurred.";
           this.cdr.detectChanges();
           console.error(error);
         }
