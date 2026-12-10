@@ -1,5 +1,6 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
 }
 
@@ -10,7 +11,7 @@
 
 .site-nav {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
   max-width: var(--page-width);
@@ -31,26 +32,6 @@
 
 .brand span {
   color: var(--accent);
-}
-
-.booking-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--surface-subtle);
-  color: var(--booking-ink);
-  font: inherit;
-  font-weight: 650;
-}
-
-.booking-button small {
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 500;
 }
 
 .nav-actions {
@@ -99,24 +80,22 @@
   background: var(--surface-hover);
 }
 
-@media (max-width: 740px) {
-  .site-nav {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px 12px;
-  }
-
-  .booking-button {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .nav-actions {
-    grid-column: 2;
-    grid-row: 1;
-  }
+.site-footer {
+  margin-top: auto;
+  padding: 18px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
 }
 
 @media (max-width: 540px) {
+  .site-nav {
+    gap: 8px;
+    min-height: 68px;
+  }
+
   .theme-label {
     display: none;
   }

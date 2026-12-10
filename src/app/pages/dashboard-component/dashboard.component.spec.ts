@@ -1,4 +1,5 @@
 ﻿import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { DashboardComponent } from './dashboard.component';
 import { EnergyMixService } from '../../services/energy-mix.service';
 import { of, throwError } from 'rxjs';
@@ -21,6 +22,7 @@ describe('DashboardComponent', () => {
     await TestBed.configureTestingModule({
       imports: [DashboardComponent],
       providers: [
+        provideRouter([]),
         {
           provide: EnergyMixService,
           useValue: energyMixServiceMock

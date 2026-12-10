@@ -1,45 +1,51 @@
 <main class="dashboard">
-  <section class="charging-panel" aria-labelledby="charging-title">
-    <h1 id="charging-title">Optimal charging window</h1>
-    <p class="charging-intro">Find when the grid is expected to use the most clean energy.</p>
+  <h1 class="visually-hidden">Energy Mix Dashboard</h1>
 
-    <form class="charging-form" (ngSubmit)="findChargingWindow()" [attr.aria-busy]="isFindingWindow">
-      <label for="hours">Charging duration</label>
-      <select id="hours" name="hours" [(ngModel)]="hours" [disabled]="isFindingWindow">
-        @for (duration of durations; track duration) {
-          <option [ngValue]="duration">{{ duration }} {{ duration === 1 ? 'hour' : 'hours' }}</option>
-        }
-      </select>
-      <button type="submit" [disabled]="isFindingWindow">
-        {{ isFindingWindow ? 'Finding the best window…' : 'Find best window' }}
-      </button>
-    </form>
+  <div class="dashboard-tools">
+    <app-booking-preview></app-booking-preview>
 
-    @if (chargingWindow; as window) {
-      <div class="result-card" role="status">
-        <h2>Recommended window</h2>
-        <dl>
-          <div>
-            <dt>Start</dt>
-            <dd>{{ window.start | date:'EEE, d MMM, HH:mm' }}</dd>
-          </div>
-          <div>
-            <dt>End</dt>
-            <dd>{{ window.end | date:'EEE, d MMM, HH:mm' }}</dd>
-          </div>
-          <div>
-            <dt>Clean energy</dt>
-            <dd>{{ window.averageCleanEnergyPercentage | number:'1.0-1' }}%</dd>
-          </div>
-        </dl>
-        <p>Times shown in your local time zone.</p>
-      </div>
-    }
+    <section class="charging-panel" aria-labelledby="charging-title">
+      <h2 id="charging-title">Optimal charging window</h2>
+      <p class="charging-intro">Find when the grid is expected to use the most clean energy.</p>
 
-    @if (windowErrorMessage) {
-      <p class="window-error" role="alert">{{ windowErrorMessage }}</p>
-    }
-  </section>
+      <form class="charging-form" (ngSubmit)="findChargingWindow()" [attr.aria-busy]="isFindingWindow">
+        <label for="hours">Charging duration</label>
+        <select id="hours" name="hours" [(ngModel)]="hours" [disabled]="isFindingWindow">
+          @for (duration of durations; track duration) {
+            <option [ngValue]="duration">{{ duration }} {{ duration === 1 ? 'hour' : 'hours' }}</option>
+          }
+        </select>
+        <button type="submit" [disabled]="isFindingWindow">
+          {{ isFindingWindow ? 'Finding the best window…' : 'Find best window' }}
+        </button>
+      </form>
+
+      @if (chargingWindow; as window) {
+        <div class="result-card" role="status">
+          <h3>Recommended window</h3>
+          <dl>
+            <div>
+              <dt>Start</dt>
+              <dd>{{ window.start | date:'EEE, d MMM, HH:mm' }}</dd>
+            </div>
+            <div>
+              <dt>End</dt>
+              <dd>{{ window.end | date:'EEE, d MMM, HH:mm' }}</dd>
+            </div>
+            <div>
+              <dt>Clean energy</dt>
+              <dd>{{ window.averageCleanEnergyPercentage | number:'1.0-1' }}%</dd>
+            </div>
+          </dl>
+          <p>Times shown in your local time zone.</p>
+        </div>
+      }
+
+      @if (windowErrorMessage) {
+        <p class="window-error" role="alert">{{ windowErrorMessage }}</p>
+      }
+    </section>
+  </div>
 
   <section class="forecast" aria-labelledby="forecast-title">
     <header class="forecast-heading">
@@ -62,7 +68,7 @@
         <p class="partial-forecast">Forecast data is available for {{ energyMixes.length }} {{ energyMixes.length === 1 ? 'day' : 'days' }}.</p>
       }
 
-      <div class="forecast-cards">
+      <div class="forecast-cards" tabindex="0" role="region" aria-label="Daily energy mix">
         @for (mix of energyMixes; track mix.date) {
           <article class="forecast-card" [class.forecast-highlight]="mix.date === cleanestDate">
             <header class="forecast-card-heading">
