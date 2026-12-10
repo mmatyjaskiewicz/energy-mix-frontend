@@ -1,3 +1,61 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page-background);
+  --page-width: 1240px;
+  --page-background: #0e1915;
+  --surface: #172822;
+  --surface-subtle: #20342b;
+  --surface-hover: #294237;
+  --ink: #edf6f1;
+  --muted: #aec4b7;
+  --border: #31493e;
+  --accent: #9ce3b9;
+  --focus-ring: #91e2b3;
+  --booking-ink: #c1d9cb;
+  --highlight-border: #588a70;
+  --badge-background: #294b39;
+  --badge-ink: #b6edc7;
+  --result-background: #1d4434;
+  --result-ink: #edf7f0;
+  --retry-background: #20342b;
+  --spinner-track: #3c574a;
+  --account-button: #b6efc8;
+  --account-button-ink: #123226;
+  --account-error: #ffc2b8;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --page-background: #f3f6f1;
+  --surface: #ffffff;
+  --surface-subtle: #f0f5f0;
+  --surface-hover: #e9f4ed;
+  --ink: #172f28;
+  --muted: #537067;
+  --border: #dce5dc;
+  --accent: #17684d;
+  --focus-ring: #399c78;
+  --booking-ink: #4a665a;
+  --highlight-border: #9dc5a9;
+  --badge-background: #e5f4e9;
+  --badge-ink: #236449;
+  --result-background: #e4f6e8;
+  --result-ink: #163529;
+  --retry-background: #eff5ef;
+  --spinner-track: #d6e5d8;
+  --account-button: #17684d;
+  --account-button-ink: #ffffff;
+  --account-error: #a22d24;
+}
+
 * {
+  box-sizing: border-box;
   margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }

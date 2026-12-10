@@ -1,7 +1,6 @@
 :host {
   display: block;
-  color: #f8fafc;
-  font-family: Inter, sans-serif;
+  color: var(--ink);
 }
 
 .account-page {
@@ -12,8 +11,8 @@
   max-width: 420px;
   margin: 0 auto;
   padding: 24px;
-  background: #111827;
-  border: 1px solid #1f2937;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 20px;
 }
 
@@ -35,16 +34,16 @@ input, button {
 
 input {
   width: 100%;
-  background: #0f172a;
-  border: 1px solid #334155;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
   color: inherit;
 }
 
 button {
   margin-top: 8px;
   border: 0;
-  background: #2563eb;
-  color: white;
+  background: var(--account-button);
+  color: var(--account-button-ink);
   cursor: pointer;
 }
 
@@ -55,5 +54,5 @@ button:disabled {
 
 .error-message {
   margin-top: 16px;
-  color: #fca5a5;
+  color: var(--account-error);
 }
