@@ -1,12 +1,17 @@
 .booking-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(64px, 18%, 124px);
+  grid-template-areas: 'intro art' 'actions art';
   align-items: center;
-  gap: clamp(14px, 4vw, 36px);
+  gap: 16px clamp(14px, 4vw, 36px);
   padding: clamp(18px, 4vw, 32px);
   border: 1px solid var(--highlight-border);
   border-radius: 22px;
   background: linear-gradient(115deg, var(--surface), var(--badge-background));
+}
+
+.booking-content {
+  grid-area: intro;
 }
 
 h2 {
@@ -22,11 +27,11 @@ p {
 }
 
 .booking-actions {
+  grid-area: actions;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-  margin-top: 16px;
   color: var(--muted);
   font-size: 0.84rem;
 }
@@ -50,6 +55,7 @@ p {
 }
 
 .calendar-preview {
+  grid-area: art;
   position: relative;
   padding: 20px 10px 10px;
   border: 1px solid var(--highlight-border);
@@ -110,7 +116,24 @@ p {
 
 @media (max-width: 540px) {
   .booking-panel {
+    grid-template-areas: 'intro art' 'actions actions';
     align-items: start;
+  }
+
+  .booking-actions:has(app-current-bookings) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    font-size: 0.875rem;
+    --bookings-trigger-padding: 6px;
+  }
+
+  .booking-actions:has(app-current-bookings) a {
+    min-height: 48px;
+    padding-inline: 6px;
+    font-size: inherit;
+    text-align: center;
   }
 
   .calendar-preview {

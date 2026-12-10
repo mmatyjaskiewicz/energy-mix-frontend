@@ -5,20 +5,29 @@
 }
 
 .page-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'back back' 'intro bookings';
+  align-items: end;
+  gap: 16px 14px;
   margin-bottom: clamp(24px, 4vw, 36px);
 }
 
 .back-link {
-  display: inline-block;
-  margin-bottom: 16px;
+  grid-area: back;
+  justify-self: start;
   color: var(--accent);
   font-weight: 650;
   text-underline-offset: 3px;
+}
+
+.page-intro {
+  grid-area: intro;
+}
+
+.page-heading > app-current-bookings {
+  grid-area: bookings;
+  justify-self: end;
 }
 
 h1 {
@@ -197,6 +206,17 @@ button:disabled {
 }
 
 @media (max-width: 680px) {
+  .page-heading {
+    grid-template-areas: 'back bookings' 'intro intro';
+    align-items: center;
+    gap: 12px 8px;
+  }
+
+  .back-link,
+  .page-heading > app-current-bookings {
+    font-size: 0.85rem;
+  }
+
   .booking-form {
     grid-template-columns: minmax(0, 1fr);
   }

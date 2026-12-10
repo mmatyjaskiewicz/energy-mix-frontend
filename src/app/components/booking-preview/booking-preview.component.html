@@ -2,18 +2,19 @@
   <div class="booking-content">
     <h2 id="booking-title">Book a charger</h2>
     <p>Pick a charger and plan a time for your next charge.</p>
-    @if (!auth.isCheckingSession()) {
-      <div class="booking-actions">
-        @if (auth.user()) {
-          <a routerLink="/booking">Book a charger</a>
-          <app-current-bookings></app-current-bookings>
-        } @else {
-          <a routerLink="/login" aria-describedby="booking-account-note">Sign in</a>
-          <span id="booking-account-note">Reservations are for signed-in users.</span>
-        }
-      </div>
-    }
   </div>
+
+  @if (!auth.isCheckingSession()) {
+    <div class="booking-actions">
+      @if (auth.user()) {
+        <a routerLink="/booking">Book a charger</a>
+        <app-current-bookings></app-current-bookings>
+      } @else {
+        <a routerLink="/login" aria-describedby="booking-account-note">Sign in</a>
+        <span id="booking-account-note">Reservations are for signed-in users.</span>
+      }
+    </div>
+  }
 
   <div class="calendar-preview" aria-hidden="true">
     <div class="calendar-days">

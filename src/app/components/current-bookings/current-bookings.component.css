@@ -23,6 +23,12 @@ button:disabled {
   cursor: default;
 }
 
+.bookings-trigger {
+  width: 100%;
+  height: 100%;
+  padding-inline: var(--bookings-trigger-padding, 14px);
+}
+
 dialog {
   width: min(568px, calc(100% - 32px));
   max-height: min(660px, calc(100dvh - 32px));
