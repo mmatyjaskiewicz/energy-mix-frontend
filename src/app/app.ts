@@ -14,6 +14,7 @@ export class App {
 
   protected readonly theme = signal(this.readTheme());
   protected readonly themeLabel = computed(() => this.theme() === 'dark' ? 'Light mode' : 'Dark mode');
+  protected readonly year = new Date().getFullYear();
 
   constructor() {
     this.document.documentElement.dataset['theme'] = this.theme();

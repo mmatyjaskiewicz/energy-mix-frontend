@@ -24,10 +24,10 @@
 
 .charging-panel {
   padding: clamp(22px, 4vw, 44px);
-  border: 1px solid #244c3e;
+  border: 1px solid light-dark(var(--highlight-border), #244c3e);
   border-radius: 22px;
-  background: radial-gradient(ellipse at 100% 0, #285544, transparent 70%), #102c25;
-  color: #f3fcf6;
+  background: radial-gradient(ellipse at 100% 0, light-dark(#dceee0, #285544), transparent 70%), light-dark(var(--surface), #102c25);
+  color: var(--ink);
 }
 
 .charging-panel > h2 {
@@ -39,7 +39,7 @@
 
 .charging-intro {
   margin-top: 12px;
-  color: #c5dcd0;
+  color: var(--muted);
   line-height: 1.5;
 }
 
@@ -64,23 +64,22 @@
 
 .charging-form select {
   width: 100%;
-  border: 1px solid #5b7d6e;
-  background: #193d32;
+  border: 1px solid light-dark(#789383, #5b7d6e);
+  background: light-dark(var(--surface), #193d32);
   color: inherit;
-  color-scheme: dark;
 }
 
 .charging-form button {
   margin-top: 4px;
   border: 0;
-  background: #b6efc8;
-  color: #123226;
+  background: var(--account-button);
+  color: var(--account-button-ink);
   font-weight: 750;
   cursor: pointer;
 }
 
 .charging-form button:hover:not(:disabled) {
-  background: #d3f8dc;
+  background: light-dark(#12543e, #d3f8dc);
 }
 
 .charging-form button:disabled {
@@ -124,7 +123,7 @@
 
 .window-error {
   margin-top: 14px;
-  color: #ffcebd;
+  color: var(--account-error);
 }
 
 .forecast {

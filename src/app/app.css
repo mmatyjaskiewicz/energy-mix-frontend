@@ -1,5 +1,6 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
 }
 
@@ -77,6 +78,16 @@
 .sign-in:hover,
 .theme-toggle:hover {
   background: var(--surface-hover);
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 18px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
 }
 
 @media (max-width: 540px) {
