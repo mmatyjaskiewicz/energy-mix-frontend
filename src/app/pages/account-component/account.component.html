@@ -1,13 +1,10 @@
 <main class="account-page">
   <section class="account-card" aria-labelledby="account-title">
-    <h1 id="account-title">{{ user() ? 'Account' : isRegistering ? 'Create an account' : 'Sign in' }}</h1>
+    <h1 id="account-title">{{ auth.user() ? 'Account' : isRegistering ? 'Create an account' : 'Sign in' }}</h1>
 
-    @if (user(); as currentUser) {
+    @if (auth.user(); as currentUser) {
       <p>Signed in as <strong>{{ currentUser.username }}</strong>.</p>
-      <button type="button" (click)="logout()" [disabled]="isSubmitting()">
-        {{ isSubmitting() ? 'Signing out…' : 'Sign out' }}
-      </button>
-    } @else if (isCheckingSession()) {
+    } @else if (auth.isCheckingSession()) {
       <p role="status">Checking your session…</p>
     } @else {
       @if (registeredUsername) {
@@ -43,8 +40,8 @@
       </p>
     }
 
-    @if (errorMessage()) {
-      <p class="error-message" role="alert">{{ errorMessage() }}</p>
+    @if (errorMessage() || auth.sessionError(); as error) {
+      <p class="error-message" role="alert">{{ error }}</p>
     }
   </section>
 </main>

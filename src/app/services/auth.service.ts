@@ -1,12 +1,19 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { catchError, Observable, of, throwError } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
+import { catchError, finalize, Observable, of, tap, throwError } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { UserResponse } from '../interfaces/user-response.interface';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly authUrl = `${environment.apiUrl}/auth`;
+  private readonly currentUser = signal<UserResponse | null>(null);
+  private readonly checkingSession = signal(true);
+  private readonly sessionCheckError = signal('');
+
+  readonly user = this.currentUser.asReadonly();
+  readonly isCheckingSession = this.checkingSession.asReadonly();
+  readonly sessionError = this.sessionCheckError.asReadonly();
 
   constructor(private http: HttpClient) { }
 
@@ -15,19 +22,31 @@ export class AuthService {
   }
 
   login(username: string, password: string): Observable<UserResponse> {
-    return this.http.post<UserResponse>(`${this.authUrl}/login`, { username, password }, { withCredentials: true });
-  }
-
-  getCurrentUser(): Observable<UserResponse | null> {
-    return this.http.get<UserResponse>(`${this.authUrl}/me`, { withCredentials: true }).pipe(
-      catchError((error: HttpErrorResponse) => {
-        if (error.status === 401 || error.status === 404) return of(null);
-        return throwError(() => error);
+    return this.http.post<UserResponse>(`${this.authUrl}/login`, { username, password }, { withCredentials: true }).pipe(
+      tap(user => {
+        this.currentUser.set(user);
+        this.sessionCheckError.set('');
       }),
     );
   }
 
+  restoreSession(): void {
+    this.http.get<UserResponse>(`${this.authUrl}/me`, { withCredentials: true }).pipe(
+      finalize(() => this.checkingSession.set(false)),
+    ).subscribe({
+      next: user => this.currentUser.set(user),
+      error: (error: HttpErrorResponse) => {
+        if (error.status !== 401 && error.status !== 404) {
+          this.sessionCheckError.set('Could not reach the account service. Please try again.');
+        }
+      },
+    });
+  }
+
   logout(): Observable<void> {
-    return this.http.post<void>(`${this.authUrl}/logout`, null, { withCredentials: true });
+    return this.http.post<void>(`${this.authUrl}/logout`, null, { withCredentials: true }).pipe(
+      catchError((error: HttpErrorResponse) => error.status === 401 ? of(undefined) : throwError(() => error)),
+      tap(() => this.currentUser.set(null)),
+    );
   }
 }
