@@ -41,8 +41,8 @@
   padding: 10px 14px;
   border: 1px solid var(--border);
   border-radius: 9px;
-  background: #f0f5f0;
-  color: #4a665a;
+  background: var(--surface-subtle);
+  color: var(--booking-ink);
   font: inherit;
   font-weight: 650;
 }
@@ -53,8 +53,39 @@
   font-weight: 500;
 }
 
-.sign-in {
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
   justify-self: end;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.theme-icon {
+  color: var(--accent);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.sign-in {
   padding: 10px 14px;
   border-radius: 9px;
   color: var(--accent);
@@ -63,11 +94,12 @@
   white-space: nowrap;
 }
 
-.sign-in:hover {
-  background: #e9f4ed;
+.sign-in:hover,
+.theme-toggle:hover {
+  background: var(--surface-hover);
 }
 
-@media (max-width: 540px) {
+@media (max-width: 740px) {
   .site-nav {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 8px 12px;
@@ -78,8 +110,14 @@
     grid-row: 2;
   }
 
-  .sign-in {
+  .nav-actions {
     grid-column: 2;
     grid-row: 1;
+  }
+}
+
+@media (max-width: 540px) {
+  .theme-label {
+    display: none;
   }
 }

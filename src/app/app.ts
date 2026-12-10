@@ -1,4 +1,5 @@
-import { Component, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
@@ -8,5 +9,33 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('energy-mix-frontend');
+  private readonly document = inject(DOCUMENT);
+  private readonly themeKey = 'energy-mix-theme';
+
+  protected readonly theme = signal(this.readTheme());
+  protected readonly themeLabel = computed(() => this.theme() === 'dark' ? 'Light mode' : 'Dark mode');
+
+  constructor() {
+    this.document.documentElement.dataset['theme'] = this.theme();
+  }
+
+  protected toggleTheme(): void {
+    const theme = this.theme() === 'dark' ? 'light' : 'dark';
+    this.theme.set(theme);
+    this.document.documentElement.dataset['theme'] = theme;
+
+    try {
+      this.document.defaultView?.localStorage.setItem(this.themeKey, theme);
+    } catch {
+      return;
+    }
+  }
+
+  private readTheme(): 'dark' | 'light' {
+    try {
+      return this.document.defaultView?.localStorage.getItem(this.themeKey) === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  }
 }

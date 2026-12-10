@@ -78,8 +78,8 @@
   margin-top: 20px;
   padding: 18px;
   border-radius: 12px;
-  background: #e4f6e8;
-  color: #163529;
+  background: var(--result-background);
+  color: var(--result-ink);
 }
 
 .result-card h2 {
@@ -148,7 +148,7 @@
 }
 
 .forecast-highlight {
-  border-color: #9dc5a9;
+  border-color: var(--highlight-border);
 }
 
 .forecast-card-heading {
@@ -169,8 +169,8 @@
   margin-top: 4px;
   padding: 3px 7px;
   border-radius: 5px;
-  background: #e5f4e9;
-  color: #236449;
+  background: var(--badge-background);
+  color: var(--badge-ink);
   font-size: 0.72rem;
   font-weight: 650;
 }
@@ -204,7 +204,7 @@
 
 .retry-button {
   border: 1px solid var(--border);
-  background: #eff5ef;
+  background: var(--retry-background);
   color: var(--accent);
   font-weight: 650;
   cursor: pointer;
@@ -213,7 +213,7 @@
 .spinner {
   width: 16px;
   height: 16px;
-  border: 2px solid #d6e5d8;
+  border: 2px solid var(--spinner-track);
   border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.85s linear infinite;

@@ -4,7 +4,13 @@
     <button class="booking-button" type="button" disabled>
       Book a charger <small>Coming soon</small>
     </button>
-    <a class="sign-in" routerLink="/login">Sign in</a>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="themeLabel()" [title]="themeLabel()">
+        <span class="theme-icon" aria-hidden="true">{{ theme() === 'dark' ? '☀︎' : '☾' }}</span>
+        <span class="theme-label" aria-hidden="true">{{ themeLabel() }}</span>
+      </button>
+      <a class="sign-in" routerLink="/login">Sign in</a>
+    </div>
   </nav>
 </header>
 <router-outlet></router-outlet>
