@@ -7,6 +7,8 @@ import { ReservationResponse } from '../interfaces/reservation-response.interfac
 
 @Injectable({ providedIn: 'root' })
 export class BookingService {
+  private readonly reservationsUrl = `${environment.apiUrl}/reservations`;
+
   constructor(private http: HttpClient) { }
 
   getChargers(): Observable<ChargerResponse[]> {
@@ -14,6 +16,14 @@ export class BookingService {
   }
 
   reserve(chargerId: string, startsAt: string, hours: number): Observable<ReservationResponse> {
-    return this.http.post<ReservationResponse>(`${environment.apiUrl}/reservations`, { chargerId, startsAt, hours }, { withCredentials: true });
+    return this.http.post<ReservationResponse>(this.reservationsUrl, { chargerId, startsAt, hours }, { withCredentials: true });
+  }
+
+  getReservations(): Observable<ReservationResponse[]> {
+    return this.http.get<ReservationResponse[]>(this.reservationsUrl, { withCredentials: true });
+  }
+
+  cancelReservation(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.reservationsUrl}/${id}`, { withCredentials: true });
   }
 }
