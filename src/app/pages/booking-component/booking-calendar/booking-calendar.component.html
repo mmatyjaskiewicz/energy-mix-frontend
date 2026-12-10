@@ -1,0 +1,31 @@
+<div class="date-field" (keydown.escape)="dismissCalendar($event)">
+  <span id="booking-date-label">Start date</span>
+  <button class="date-trigger" type="button" aria-labelledby="booking-date-label booking-date-value" [attr.aria-expanded]="open()" aria-controls="booking-calendar" (click)="toggleCalendar()">
+    <span class="date-icon" aria-hidden="true"></span>
+    <span id="booking-date-value">{{ selectedDate() ? (selectedDate() | date:'EEE, d MMM y') : 'Choose a date' }}</span>
+    <span class="chevron" aria-hidden="true"></span>
+  </button>
+
+  @if (open()) {
+    <div class="calendar" id="booking-calendar" role="group" aria-labelledby="calendar-month">
+      <header class="calendar-header">
+        <h3 id="calendar-month" aria-live="polite">{{ monthStart() | date:'MMMM y' }}</h3>
+        <button type="button" class="month-button" aria-label="Previous month" [disabled]="!canGoBack()" (click)="moveMonth(-1)"><span aria-hidden="true">‹</span></button>
+        <button type="button" class="month-button" aria-label="Next month" (click)="moveMonth(1)"><span aria-hidden="true">›</span></button>
+      </header>
+      <div class="calendar-grid">
+        @for (weekday of weekdays; track weekday) {
+          <span class="weekday" aria-hidden="true">{{ weekday }}</span>
+        }
+        @for (day of days(); track day.key) {
+          <button type="button" class="calendar-day" [class.other-month]="!day.inMonth" [class.today]="day.key === todayKey()" [attr.aria-label]="day.date | date:'EEEE, d MMMM y'" [attr.aria-current]="day.key === todayKey() ? 'date' : null" [attr.aria-pressed]="day.key === value()" [attr.tabindex]="day.key === activeKey() ? 0 : -1" [disabled]="day.key < todayKey()" (keydown)="handleDayKey($event, day.date)" (click)="selectDate(day.date)">
+            {{ day.date | date:'d' }}
+          </button>
+        }
+      </div>
+      <div class="calendar-actions">
+        <button type="button" (click)="selectDate(today())">Today</button>
+      </div>
+    </div>
+  }
+</div>

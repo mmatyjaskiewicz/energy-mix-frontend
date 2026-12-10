@@ -1,6 +1,6 @@
 :host {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(32%, 130px);
+  grid-template-columns: minmax(0, 1fr) min(40%, 140px);
   align-items: center;
   gap: clamp(8px, 2vw, 22px);
 }
@@ -24,16 +24,22 @@
 .swatch {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
+  border-radius: 50%;
+}
+
+.legend li > span {
+  overflow-wrap: anywhere;
 }
 
 .percentage {
   color: var(--muted);
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
 .chart {
   position: relative;
+  container-type: inline-size;
   width: 100%;
   aspect-ratio: 1;
 }
@@ -41,4 +47,27 @@
 .chart canvas {
   position: absolute;
   inset: 0;
+}
+
+.clean-energy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.clean-energy strong {
+  color: var(--accent);
+  font-size: clamp(0.75rem, 19cqi, 1.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.clean-energy span {
+  color: var(--muted);
+  font-size: clamp(0.56rem, 9.5cqi, 0.72rem);
 }

@@ -72,18 +72,12 @@
         @for (mix of energyMixes; track mix.date) {
           <article class="forecast-card" [class.forecast-highlight]="mix.date === cleanestDate">
             <header class="forecast-card-heading">
-              <div>
-                <h3>{{ mix.date | date:'EEE, d MMM' }}</h3>
-                @if (mix.date === cleanestDate) {
-                  <span class="cleanest-label">Cleanest day</span>
-                }
-              </div>
-              <div class="clean-energy">
-                <strong>{{ mix.cleanEnergyPercentage | number:'1.0-1' }}%</strong>
-                <span>Clean energy</span>
-              </div>
+              <h3>{{ mix.date | date:'EEE, d MMM' }}</h3>
+              @if (mix.date === cleanestDate) {
+                <span class="cleanest-label">Cleanest day</span>
+              }
             </header>
-            <app-energy-mix-chart [sources]="mix.sources"></app-energy-mix-chart>
+            <app-energy-mix-chart [sources]="mix.sources" [cleanEnergyPercentage]="mix.cleanEnergyPercentage"></app-energy-mix-chart>
           </article>
         }
       </div>

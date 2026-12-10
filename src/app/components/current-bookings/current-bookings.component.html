@@ -1,0 +1,49 @@
+<button #trigger class="bookings-trigger" type="button" aria-haspopup="dialog" (click)="open()">Current bookings</button>
+
+<dialog #dialog aria-labelledby="bookings-title" (click)="closeOnBackdrop($event)" (close)="restoreFocus()">
+  <header class="dialog-heading">
+    <h2 id="bookings-title">Current bookings</h2>
+    <button #closeButton class="close-button" type="button" aria-label="Close current bookings" autofocus (click)="close()">×</button>
+  </header>
+
+  <div class="dialog-body">
+    @if (errorMessage(); as error) {
+      <p class="booking-error" role="alert">{{ error }}</p>
+    }
+    @if (feedback(); as message) {
+      <p class="feedback" role="status">{{ message }}</p>
+    }
+    @if (isLoading()) {
+      <p class="state" role="status">Loading your bookings…</p>
+    } @else if (bookings(); as items) {
+      @if (items.length) {
+        <p class="time-note">Times are shown in your local time zone.</p>
+        <ul class="booking-list">
+          @for (booking of items; track booking.id) {
+            @let charger = chargerFor(booking.chargerId);
+            <li class="booking-row">
+              <div>
+                <h3>{{ charger?.name ?? ('Charger ' + booking.chargerId.slice(0, 8)) }}</h3>
+                @if (charger) {
+                  <p>{{ charger.location }}</p>
+                }
+                <p class="booking-time">
+                  <time [attr.datetime]="booking.startsAtUtc">{{ booking.startsAtUtc | date:'EEE, d MMM, HH:mm' }}</time>
+                  –
+                  <time [attr.datetime]="booking.endsAtUtc">{{ booking.endsAtUtc | date:'EEE, d MMM, HH:mm' }}</time>
+                </p>
+              </div>
+              <button class="cancel-button" type="button" [attr.aria-label]="'Cancel booking for ' + (charger?.name ?? ('charger ' + booking.chargerId.slice(0, 8))) + ', ' + (booking.startsAtUtc | date:'EEE, d MMM, HH:mm')" [disabled]="cancelling() !== null" (click)="cancel(booking.id)">
+                {{ cancelling() === booking.id ? 'Cancelling…' : 'Cancel' }}
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="state">You have no current bookings.</p>
+      }
+    } @else {
+      <button class="retry-button" type="button" (click)="refresh()">Try again</button>
+    }
+  </div>
+</dialog>

@@ -53,20 +53,12 @@
   font-weight: 650;
 }
 
-.charging-form select,
 .charging-form button,
 .retry-button {
   min-height: 44px;
   padding: 10px 14px;
   border-radius: 9px;
   font: inherit;
-}
-
-.charging-form select {
-  width: 100%;
-  border: 1px solid light-dark(#789383, #5b7d6e);
-  background: light-dark(var(--surface), #193d32);
-  color: inherit;
 }
 
 .charging-form button {
@@ -175,10 +167,13 @@
 
 .forecast-card-heading {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
 .forecast-card-heading h3 {
@@ -188,32 +183,12 @@
 
 .cleanest-label {
   display: inline-block;
-  margin-top: 4px;
   padding: 3px 7px;
   border-radius: 5px;
   background: var(--badge-background);
   color: var(--badge-ink);
   font-size: 0.72rem;
   font-weight: 650;
-}
-
-.clean-energy {
-  text-align: right;
-}
-
-.clean-energy strong {
-  display: block;
-  color: var(--accent);
-  font-size: 1.4rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.clean-energy span {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.72rem;
 }
 
 .forecast-state {

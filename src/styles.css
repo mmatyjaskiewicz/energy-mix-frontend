@@ -57,3 +57,78 @@
   outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
+
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--highlight-border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+select:disabled {
+  opacity: 0.65;
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+
+  select::picker-icon {
+    color: var(--accent);
+  }
+
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select::picker(select) {
+    max-height: min(288px, 42dvh);
+    margin-block: 5px;
+    padding: 4px;
+    border: 1px solid var(--highlight-border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 12px 28px #102f2233;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) var(--surface);
+  }
+
+  select option {
+    min-height: 36px;
+    padding: 7px 10px;
+    border-radius: 7px;
+  }
+
+  select option:disabled {
+    color: var(--muted);
+  }
+
+  select option:checked:not(:disabled) {
+    background: var(--badge-background);
+    color: var(--badge-ink);
+  }
+
+  select option:hover:not(:disabled) {
+    background: var(--surface-hover);
+  }
+
+  select option:focus-visible {
+    outline-offset: -2px;
+  }
+
+  select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--accent);
+  }
+}

@@ -7,6 +7,10 @@
     </li>
   }
 </ul>
-<div class="chart" aria-hidden="true">
-  <canvas #canvas></canvas>
+<div class="chart">
+  <canvas #canvas aria-hidden="true"></canvas>
+  <div class="clean-energy">
+    <strong>{{ cleanEnergyPercentage | number:'1.0-1' }}%</strong>
+    <span>Clean energy</span>
+  </div>
 </div>

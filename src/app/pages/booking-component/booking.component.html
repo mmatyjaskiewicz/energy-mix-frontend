@@ -1,0 +1,89 @@
+<main class="booking-page">
+  <header class="page-heading">
+    <a class="back-link" routerLink="/">← Back to dashboard</a>
+    <div class="page-intro">
+      <h1>Book a charger</h1>
+      <p>Choose a charging location, then pick a start time and duration.</p>
+    </div>
+    <app-current-bookings></app-current-bookings>
+  </header>
+
+  <form class="booking-form" #bookingForm="ngForm" (ngSubmit)="reserve(bookingForm)" [attr.aria-busy]="isSubmitting()">
+    <section class="charger-panel" aria-labelledby="chargers-title">
+      <h2 id="chargers-title">Charging locations</h2>
+      @if (isLoading()) {
+        <p class="panel-note" role="status">Loading chargers…</p>
+      } @else if (loadFailed()) {
+        <p class="panel-note" role="alert">Could not load chargers.</p>
+        <button class="retry-button" type="button" (click)="loadChargers()">Try again</button>
+      } @else if (!chargers().length) {
+        <p class="panel-note">There are no charging locations to book right now.</p>
+      } @else {
+        <fieldset class="charger-list" aria-labelledby="chargers-title" [disabled]="isSubmitting()">
+          @for (charger of chargers(); track charger.id) {
+            <label class="charger-option">
+              <span class="charger-icon" aria-hidden="true"></span>
+              <span class="charger-text">
+                <strong>{{ charger.name }}</strong>
+                <span>{{ charger.location }}</span>
+              </span>
+              <input type="radio" name="charger" [value]="charger.id" [(ngModel)]="chargerId" required>
+            </label>
+          }
+        </fieldset>
+      }
+    </section>
+
+    <section class="details-panel" aria-labelledby="details-title">
+      <h2 id="details-title">Reservation details</h2>
+      @if (selectedCharger(); as charger) {
+        <p class="selection">{{ charger.name }} · {{ charger.location }}</p>
+      }
+
+      <fieldset class="time-fields" [disabled]="isSubmitting()">
+        <app-booking-calendar [(value)]="bookingDate"></app-booking-calendar>
+        <div class="clock-fields" role="group" aria-labelledby="booking-clock-label" aria-describedby="booking-timezone">
+          <span id="booking-clock-label">Start time</span>
+          <div class="clock-selects">
+            <select name="startHour" aria-label="Start hour" [(ngModel)]="startHour" required>
+              <option value="" disabled>Hour</option>
+              @for (hour of clockHours; track hour) {
+                <option [value]="hour">{{ hour }}</option>
+              }
+            </select>
+            <span aria-hidden="true">:</span>
+            <select name="startMinute" aria-label="Start minute" [(ngModel)]="startMinute" required>
+              @for (minute of clockMinutes; track minute) {
+                <option [value]="minute">{{ minute }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <label>
+          Duration
+          <select name="hours" [(ngModel)]="hours" required>
+            @for (duration of durations; track duration) {
+              <option [ngValue]="duration">{{ duration }} {{ duration === 1 ? 'hour' : 'hours' }}</option>
+            }
+          </select>
+        </label>
+      </fieldset>
+      <p class="panel-note" id="booking-timezone">Times are shown in your local time zone.</p>
+
+      <button class="reserve-button" type="submit" [disabled]="bookingForm.invalid || !selectedCharger() || !bookingDate() || isSubmitting()">
+        {{ isSubmitting() ? 'Reserving…' : 'Reserve charger' }}
+      </button>
+
+      @if (errorMessage(); as error) {
+        <p class="booking-error" role="alert">{{ error }}</p>
+      }
+      @if (confirmation(); as booking) {
+        <div class="confirmation" role="status">
+          <strong>Reservation confirmed</strong>
+          <p>{{ booking.charger.name }} · {{ booking.charger.location }}</p>
+          <p>{{ booking.reservation.startsAtUtc | date:'EEE, d MMM, HH:mm' }} – {{ booking.reservation.endsAtUtc | date:'EEE, d MMM, HH:mm' }}</p>
+        </div>
+      }
+    </section>
+  </form>
+</main>
