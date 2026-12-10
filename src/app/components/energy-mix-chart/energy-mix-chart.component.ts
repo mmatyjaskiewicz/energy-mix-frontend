@@ -1,9 +1,9 @@
 import { DecimalPipe, TitleCasePipe } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, Input, OnChanges, OnDestroy, ViewChild } from '@angular/core';
-import { ArcElement, Chart, ChartData, PieController, Tooltip } from 'chart.js';
+import { ArcElement, Chart, ChartData, DoughnutController, Tooltip } from 'chart.js';
 import { EnergySourceResponse } from '../../interfaces/energy-source-response.interface';
 
-Chart.register(PieController, ArcElement, Tooltip);
+Chart.register(DoughnutController, ArcElement, Tooltip);
 
 const fuelColors: Record<string, string> = {
   biomass: '#9072b7',
@@ -25,14 +25,15 @@ const fuelColors: Record<string, string> = {
 })
 export class EnergyMixChartComponent implements AfterViewInit, OnChanges, OnDestroy {
   @Input({ required: true }) sources: EnergySourceResponse[] = [];
+  @Input({ required: true }) cleanEnergyPercentage = 0;
   @ViewChild('canvas') private canvas!: ElementRef<HTMLCanvasElement>;
-  private chart?: Chart<'pie', number[], string>;
+  private chart?: Chart<'doughnut', number[], string>;
 
   ngAfterViewInit(): void {
-    this.chart = new Chart<'pie', number[], string>(this.canvas.nativeElement, {
-      type: 'pie',
+    this.chart = new Chart<'doughnut', number[], string>(this.canvas.nativeElement, {
+      type: 'doughnut',
       data: this.getChartData(),
-      options: { animation: false, maintainAspectRatio: false },
+      options: { animation: false, maintainAspectRatio: false, cutout: '69%' },
     });
   }
 
@@ -50,14 +51,16 @@ export class EnergyMixChartComponent implements AfterViewInit, OnChanges, OnDest
     return fuelColors[fuel.toLowerCase()] ?? '#96a69d';
   }
 
-  private getChartData(): ChartData<'pie', number[], string> {
+  private getChartData(): ChartData<'doughnut', number[], string> {
     return {
       labels: this.sources.map(source => source.fuel),
       datasets: [{
         data: this.sources.map(source => source.averagePercentage),
         backgroundColor: this.sources.map(source => this.colorFor(source.fuel)),
-        borderColor: '#ffffff',
-        borderWidth: 2,
+        borderWidth: 0,
+        borderRadius: 4,
+        spacing: 2,
+        hoverOffset: 3,
       }],
     };
   }
