@@ -1,0 +1,12 @@
+<ul class="legend" aria-label="Energy sources">
+  @for (source of sources; track source.fuel) {
+    <li>
+      <span class="swatch" [style.background-color]="colorFor(source.fuel)" aria-hidden="true"></span>
+      <span>{{ source.fuel | titlecase }}</span>
+      <span class="percentage">{{ source.averagePercentage | number:'1.0-1' }}%</span>
+    </li>
+  }
+</ul>
+<div class="chart" aria-hidden="true">
+  <canvas #canvas></canvas>
+</div>

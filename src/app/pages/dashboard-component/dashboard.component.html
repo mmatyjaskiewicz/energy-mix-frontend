@@ -1,95 +1,86 @@
-<div class="page">
+<main class="dashboard">
+  <section class="charging-panel" aria-labelledby="charging-title">
+    <h1 id="charging-title">Optimal charging window</h1>
+    <p class="charging-intro">Find when the grid is expected to use the most clean energy.</p>
 
-  <header class="header">
-    <h1>Energy Mix Dashboard</h1>
-  </header>
+    <form class="charging-form" (ngSubmit)="findChargingWindow()" [attr.aria-busy]="isFindingWindow">
+      <label for="hours">Charging duration</label>
+      <select id="hours" name="hours" [(ngModel)]="hours" [disabled]="isFindingWindow">
+        @for (duration of durations; track duration) {
+          <option [ngValue]="duration">{{ duration }} {{ duration === 1 ? 'hour' : 'hours' }}</option>
+        }
+      </select>
+      <button type="submit" [disabled]="isFindingWindow">
+        {{ isFindingWindow ? 'Finding the best window…' : 'Find best window' }}
+      </button>
+    </form>
 
-  <section class="charging-window-container">
-    <div class="charging-window-card">
-
-      <h2>Optimal Charging Window</h2>
-
-      <div class="form-group">
-        <label for="hours">Charging duration (hours)</label>
-
-        <input id="hours" type="number" min="1" max="6" [(ngModel)]="hours">
+    @if (chargingWindow; as window) {
+      <div class="result-card" role="status">
+        <h2>Recommended window</h2>
+        <dl>
+          <div>
+            <dt>Start</dt>
+            <dd>{{ window.start | date:'EEE, d MMM, HH:mm' }}</dd>
+          </div>
+          <div>
+            <dt>End</dt>
+            <dd>{{ window.end | date:'EEE, d MMM, HH:mm' }}</dd>
+          </div>
+          <div>
+            <dt>Clean energy</dt>
+            <dd>{{ window.averageCleanEnergyPercentage | number:'1.0-1' }}%</dd>
+          </div>
+        </dl>
+        <p>Times shown in your local time zone.</p>
       </div>
+    }
 
-      <button (click)="findChargingWindow()">Find Best Window</button>
-
-      @if (chargingWindow) {
-        <div class="result-card">
-
-          <h3>Best Charging Window</h3>
-
-          <p>
-            <strong>Start:</strong>
-            {{ chargingWindow.start | date:'dd.MM.yyyy HH:mm' }}
-          </p>
-
-          <p>
-            <strong>End:</strong>
-            {{ chargingWindow.end | date:'dd.MM.yyyy HH:mm' }}
-          </p>
-
-          <p>
-            <strong>Clean Energy:</strong>
-            {{ chargingWindow.averageCleanEnergyPercentage }}%
-          </p>
-
-        </div>
-      }
-
-      @if (windowErrorMessage) {
-        <div class="error-message">
-          {{ windowErrorMessage }}
-        </div>
-      }
-
-    </div>
+    @if (windowErrorMessage) {
+      <p class="window-error" role="alert">{{ windowErrorMessage }}</p>
+    }
   </section>
 
-  <section class="charts-container">
+  <section class="forecast" aria-labelledby="forecast-title">
+    <header class="forecast-heading">
+      <h2 id="forecast-title">UK energy mix</h2>
+      <p>Three-day forecast</p>
+    </header>
 
     @if (isLoading) {
-      <div class="loading">
-        <div class="spinner"></div>
-        <p>Loading energy data...</p>
+      <div class="forecast-state" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        Loading energy data…
       </div>
-    }
-
-    @if(!isLoading) {
-      @for (mix of energyMixes; track mix.date) {
-
-        <div class="chart-card">
-
-          <div class="card-header">
-
-            <h2>{{ mix.date | date:'dd.MM.yyyy' }}</h2>
-
-            <div class="clean-energy">
-              <span class="label">Clean Energy</span>
-              <span class="value">{{ mix.cleanEnergyPercentage }}%</span>
-            </div>
-
-          </div>
-
-          <div class="chart-wrapper">
-            <canvas [id]="'chart' + $index"></canvas>
-          </div>
-
-        </div>
-
+    } @else if (energyMixErrorMessage || !energyMixes.length) {
+      <div class="forecast-state">
+        <p role="status">{{ energyMixErrorMessage || 'No forecast data is available right now.' }}</p>
+        <button class="retry-button" type="button" (click)="loadForecast()">Try again</button>
+      </div>
+    } @else {
+      @if (energyMixes.length < 3) {
+        <p class="partial-forecast">Forecast data is available for {{ energyMixes.length }} {{ energyMixes.length === 1 ? 'day' : 'days' }}.</p>
       }
 
-    }
-
-    @if (energyMixErrorMessage) {
-      <div class="error-message">
-        {{ energyMixErrorMessage }}
+      <div class="forecast-cards">
+        @for (mix of energyMixes; track mix.date) {
+          <article class="forecast-card" [class.forecast-highlight]="mix.date === cleanestDate">
+            <header class="forecast-card-heading">
+              <div>
+                <h3>{{ mix.date | date:'EEE, d MMM' }}</h3>
+                @if (mix.date === cleanestDate) {
+                  <span class="cleanest-label">Cleanest day</span>
+                }
+              </div>
+              <div class="clean-energy">
+                <strong>{{ mix.cleanEnergyPercentage | number:'1.0-1' }}%</strong>
+                <span>Clean energy</span>
+              </div>
+            </header>
+            <app-energy-mix-chart [sources]="mix.sources"></app-energy-mix-chart>
+          </article>
+        }
       </div>
     }
-
   </section>
-
-</div>
+</main>
