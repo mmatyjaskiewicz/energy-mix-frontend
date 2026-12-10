@@ -2,25 +2,29 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { UserResponse } from '../../interfaces/user-response.interface';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-login',
-  imports: [FormsModule],
-  templateUrl: './login.component.html',
-  styleUrl: './login.component.css',
+  selector: 'app-account',
+  imports: [FormsModule, RouterLink],
+  templateUrl: './account.component.html',
+  styleUrl: './account.component.css',
 })
-export class LoginComponent implements OnInit {
+export class AccountComponent implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
 
+  protected readonly isRegistering = inject(ActivatedRoute).snapshot.data['mode'] === 'register';
+  protected readonly registeredUsername = this.router.currentNavigation()?.extras.state?.['registeredUsername'] as string | undefined;
   protected readonly user = signal<UserResponse | null>(null);
   protected readonly isCheckingSession = signal(true);
   protected readonly isSubmitting = signal(false);
   protected readonly errorMessage = signal('');
-  protected username = '';
+  protected username = this.registeredUsername ?? '';
   protected password = '';
 
   ngOnInit(): void {
@@ -33,22 +37,33 @@ export class LoginComponent implements OnInit {
     });
   }
 
-  protected login(form: NgForm): void {
+  protected submit(form: NgForm): void {
     if (form.invalid || this.isSubmitting()) return;
 
     this.errorMessage.set('');
     this.isSubmitting.set(true);
-    this.authService.login(this.username, this.password).pipe(
+    const request = this.isRegistering
+      ? this.authService.register(this.username, this.password)
+      : this.authService.login(this.username, this.password);
+    request.pipe(
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.isSubmitting.set(false)),
     ).subscribe({
       next: user => {
-        this.user.set(user);
         this.password = '';
+        if (this.isRegistering) {
+          void this.router.navigate(['/login'], { state: { registeredUsername: user.username } });
+        } else {
+          this.user.set(user);
+        }
       },
-      error: (error: HttpErrorResponse) => this.errorMessage.set(
-        error.status === 401 ? 'Incorrect username or password.' : 'Could not sign in. Please try again.',
-      ),
+      error: (error: HttpErrorResponse) => {
+        if (this.isRegistering) {
+          this.errorMessage.set(error.status === 409 ? 'Username is already taken.' : 'Could not create your account. Please try again.');
+        } else {
+          this.errorMessage.set(error.status === 401 ? 'Incorrect username or password.' : 'Could not sign in. Please try again.');
+        }
+      },
     });
   }
 

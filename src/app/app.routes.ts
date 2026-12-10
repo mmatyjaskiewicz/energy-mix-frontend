@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import {DashboardComponent} from './pages/dashboard-component/dashboard.component';
-import { LoginComponent } from './pages/login-component/login.component';
+import { AccountComponent } from './pages/account-component/account.component';
 
 export const routes: Routes = [
   {
@@ -9,6 +9,11 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    component: LoginComponent,
+    component: AccountComponent,
+  },
+  {
+    path: 'register',
+    component: AccountComponent,
+    data: { mode: 'register' },
   },
 ];
