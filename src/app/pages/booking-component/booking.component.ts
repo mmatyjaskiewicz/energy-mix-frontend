@@ -9,10 +9,11 @@ import { ChargerResponse } from '../../interfaces/charger-response.interface';
 import { ReservationResponse } from '../../interfaces/reservation-response.interface';
 import { AuthService } from '../../services/auth.service';
 import { BookingService } from '../../services/booking.service';
+import { BookingCalendarComponent } from './booking-calendar/booking-calendar.component';
 
 @Component({
   selector: 'app-booking',
-  imports: [DatePipe, FormsModule, RouterLink],
+  imports: [BookingCalendarComponent, DatePipe, FormsModule, RouterLink],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.css',
 })
@@ -23,7 +24,10 @@ export class BookingComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly durations = [1, 2, 3, 4, 5, 6];
+  protected readonly clockHours = Array.from({ length: 24 }, (_, hour) => String(hour).padStart(2, '0'));
+  protected readonly clockMinutes = Array.from({ length: 60 }, (_, minute) => String(minute).padStart(2, '0'));
   protected readonly chargers = signal<ChargerResponse[]>([]);
+  protected readonly bookingDate = signal('');
   protected readonly chargerId = signal('');
   protected readonly selectedCharger = computed(() => this.chargers().find(charger => charger.id === this.chargerId()));
   protected readonly isLoading = signal(true);
@@ -31,7 +35,8 @@ export class BookingComponent implements OnInit {
   protected readonly loadFailed = signal(false);
   protected readonly errorMessage = signal('');
   protected readonly confirmation = signal<{ charger: ChargerResponse; reservation: ReservationResponse } | null>(null);
-  protected startsAt = '';
+  protected startHour = '';
+  protected startMinute = '00';
   protected hours = 1;
 
   ngOnInit(): void {
@@ -55,7 +60,7 @@ export class BookingComponent implements OnInit {
     if (!charger || form.invalid || this.isSubmitting()) return;
 
     this.errorMessage.set('');
-    const start = new Date(this.startsAt);
+    const start = new Date(`${this.bookingDate()}T${this.startHour}:${this.startMinute}`);
     if (!Number.isFinite(start.getTime()) || start.getTime() <= Date.now()) {
       this.errorMessage.set('Choose a start time in the future.');
       return;
@@ -69,7 +74,9 @@ export class BookingComponent implements OnInit {
     ).subscribe({
       next: reservation => {
         this.confirmation.set({ charger, reservation });
-        this.startsAt = '';
+        this.bookingDate.set('');
+        this.startHour = '';
+        this.startMinute = '00';
       },
       error: (error: HttpErrorResponse) => {
         if (error.status === 401) {

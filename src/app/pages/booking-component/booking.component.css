@@ -127,13 +127,20 @@ input[type='radio'] {
   gap: 14px;
 }
 
-.time-fields label {
+.time-fields label,
+.clock-fields {
   display: grid;
   gap: 6px;
   font-weight: 650;
 }
 
-.time-fields input,
+.clock-selects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
 .time-fields select,
 button {
   min-height: 44px;
@@ -145,7 +152,6 @@ button {
   font: inherit;
 }
 
-.time-fields input,
 .time-fields select {
   width: 100%;
   min-width: 0;

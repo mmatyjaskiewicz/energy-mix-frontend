@@ -38,10 +38,24 @@
       }
 
       <fieldset class="time-fields" [disabled]="isSubmitting()">
-        <label>
-          Start time
-          <input type="datetime-local" name="startsAt" [(ngModel)]="startsAt" aria-describedby="booking-timezone" required>
-        </label>
+        <app-booking-calendar [(value)]="bookingDate"></app-booking-calendar>
+        <div class="clock-fields" role="group" aria-labelledby="booking-clock-label" aria-describedby="booking-timezone">
+          <span id="booking-clock-label">Start time</span>
+          <div class="clock-selects">
+            <select name="startHour" aria-label="Start hour" [(ngModel)]="startHour" required>
+              <option value="" disabled>Hour</option>
+              @for (hour of clockHours; track hour) {
+                <option [value]="hour">{{ hour }}</option>
+              }
+            </select>
+            <span aria-hidden="true">:</span>
+            <select name="startMinute" aria-label="Start minute" [(ngModel)]="startMinute" required>
+              @for (minute of clockMinutes; track minute) {
+                <option [value]="minute">{{ minute }}</option>
+              }
+            </select>
+          </div>
+        </div>
         <label>
           Duration
           <select name="hours" [(ngModel)]="hours" required>
@@ -53,7 +67,7 @@
       </fieldset>
       <p class="panel-note" id="booking-timezone">Times are shown in your local time zone.</p>
 
-      <button class="reserve-button" type="submit" [disabled]="bookingForm.invalid || !selectedCharger() || isSubmitting()">
+      <button class="reserve-button" type="submit" [disabled]="bookingForm.invalid || !selectedCharger() || !bookingDate() || isSubmitting()">
         {{ isSubmitting() ? 'Reserving…' : 'Reserve charger' }}
       </button>
 
