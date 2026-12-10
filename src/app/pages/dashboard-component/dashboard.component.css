@@ -53,20 +53,12 @@
   font-weight: 650;
 }
 
-.charging-form select,
 .charging-form button,
 .retry-button {
   min-height: 44px;
   padding: 10px 14px;
   border-radius: 9px;
   font: inherit;
-}
-
-.charging-form select {
-  width: 100%;
-  border: 1px solid light-dark(#789383, #5b7d6e);
-  background: light-dark(var(--surface), #193d32);
-  color: inherit;
 }
 
 .charging-form button {
