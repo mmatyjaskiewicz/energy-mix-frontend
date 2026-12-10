@@ -6,9 +6,16 @@
         <span class="theme-icon" aria-hidden="true">{{ theme() === 'dark' ? '☀︎' : '☾' }}</span>
         <span class="theme-label" aria-hidden="true">{{ themeLabel() }}</span>
       </button>
-      <a class="sign-in" routerLink="/login">Sign in</a>
+      @if (auth.user()) {
+        <button class="sign-in" type="button" (click)="signOut()" [disabled]="isSigningOut()">Sign out</button>
+      } @else if (!auth.isCheckingSession()) {
+        <a class="sign-in" routerLink="/login">Sign in</a>
+      }
     </div>
   </nav>
+  @if (signOutError()) {
+    <p class="sign-out-error" role="alert">{{ signOutError() }}</p>
+  }
 </header>
 <router-outlet></router-outlet>
 <footer class="site-footer">© {{ year }} Maksym Matyjaśkiewicz</footer>

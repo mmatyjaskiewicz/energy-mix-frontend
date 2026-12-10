@@ -75,6 +75,22 @@
   white-space: nowrap;
 }
 
+button.sign-in {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sign-out-error {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 36px) 12px;
+  color: var(--account-error);
+  text-align: right;
+}
+
 .sign-in:hover,
 .theme-toggle:hover {
   background: var(--surface-hover);
