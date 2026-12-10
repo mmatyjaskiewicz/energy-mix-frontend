@@ -10,6 +10,10 @@ export class AuthService {
 
   constructor(private http: HttpClient) { }
 
+  register(username: string, password: string): Observable<UserResponse> {
+    return this.http.post<UserResponse>(`${this.authUrl}/register`, { username, password }, { withCredentials: true });
+  }
+
   login(username: string, password: string): Observable<UserResponse> {
     return this.http.post<UserResponse>(`${this.authUrl}/login`, { username, password }, { withCredentials: true });
   }

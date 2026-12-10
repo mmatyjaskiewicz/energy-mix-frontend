@@ -1,0 +1,50 @@
+<main class="account-page">
+  <section class="account-card" aria-labelledby="account-title">
+    <h1 id="account-title">{{ user() ? 'Account' : isRegistering ? 'Create an account' : 'Sign in' }}</h1>
+
+    @if (user(); as currentUser) {
+      <p>Signed in as <strong>{{ currentUser.username }}</strong>.</p>
+      <button type="button" (click)="logout()" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Signing out…' : 'Sign out' }}
+      </button>
+    } @else if (isCheckingSession()) {
+      <p role="status">Checking your session…</p>
+    } @else {
+      @if (registeredUsername) {
+        <p class="account-notice" role="status">Account created. You can now sign in.</p>
+      }
+
+      <form #accountForm="ngForm" (ngSubmit)="submit(accountForm)" [attr.aria-busy]="isSubmitting()">
+        <label>
+          Username
+          <input name="username" autocomplete="username" [(ngModel)]="username" required>
+        </label>
+
+        <label>
+          Password
+          <input name="password" type="password" [attr.autocomplete]="isRegistering ? 'new-password' : 'current-password'" [(ngModel)]="password" required>
+        </label>
+
+        <button type="submit" [disabled]="accountForm.invalid || isSubmitting()">
+          @if (isRegistering) {
+            {{ isSubmitting() ? 'Creating account…' : 'Create account' }}
+          } @else {
+            {{ isSubmitting() ? 'Signing in…' : 'Sign in' }}
+          }
+        </button>
+      </form>
+
+      <p class="account-switch">
+        @if (isRegistering) {
+          Already have an account? <a routerLink="/login">Sign in</a>
+        } @else {
+          New to Energy Mix? <a routerLink="/register">Create an account</a>
+        }
+      </p>
+    }
+
+    @if (errorMessage()) {
+      <p class="error-message" role="alert">{{ errorMessage() }}</p>
+    }
+  </section>
+</main>
