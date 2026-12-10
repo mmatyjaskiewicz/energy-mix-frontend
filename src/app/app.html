@@ -1,9 +1,6 @@
 <header class="site-header">
   <nav class="site-nav" aria-label="Main navigation">
     <a class="brand" routerLink="/">Energy <span>Mix</span></a>
-    <button class="booking-button" type="button" disabled>
-      Book a charger <small>Coming soon</small>
-    </button>
     <div class="nav-actions">
       <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="themeLabel()" [title]="themeLabel()">
         <span class="theme-icon" aria-hidden="true">{{ theme() === 'dark' ? '☀︎' : '☾' }}</span>

@@ -1,0 +1,119 @@
+.booking-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(64px, 18%, 124px);
+  align-items: center;
+  gap: clamp(14px, 4vw, 36px);
+  padding: clamp(18px, 4vw, 32px);
+  border: 1px solid var(--highlight-border);
+  border-radius: 22px;
+  background: linear-gradient(115deg, var(--surface), var(--badge-background));
+}
+
+h2 {
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+p {
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.booking-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  background: var(--account-button);
+  color: var(--account-button-ink);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.booking-actions a:hover {
+  filter: brightness(1.1);
+}
+
+.calendar-preview {
+  position: relative;
+  padding: 20px 10px 10px;
+  border: 1px solid var(--highlight-border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 10px 20px #102f2226;
+  transform: rotate(8deg);
+}
+
+.calendar-preview::before,
+.calendar-preview::after {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--accent);
+  content: '';
+}
+
+.calendar-preview::before {
+  left: 25%;
+}
+
+.calendar-preview::after {
+  right: 25%;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+}
+
+.calendar-days span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.15;
+  border-radius: 3px;
+  background: var(--surface-subtle);
+}
+
+.calendar-days .selected-day {
+  background: var(--account-button);
+  color: var(--account-button-ink);
+}
+
+.selected-day::after {
+  width: 25%;
+  height: 45%;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  content: '';
+  transform: translateY(-12%) rotate(45deg);
+}
+
+@media (max-width: 540px) {
+  .booking-panel {
+    align-items: start;
+  }
+
+  .calendar-preview {
+    margin-top: 8px;
+  }
+}

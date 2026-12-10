@@ -2,6 +2,7 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { BookingPreviewComponent } from '../../components/booking-preview/booking-preview.component';
 import { EnergyMixChartComponent } from '../../components/energy-mix-chart/energy-mix-chart.component';
 import { ChargingWindowResponse } from '../../interfaces/charging-window-response.interface';
 import { EnergyMixResponse } from '../../interfaces/energy-mix-response.interface';
@@ -9,7 +10,7 @@ import { EnergyMixService } from '../../services/energy-mix.service';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DatePipe, DecimalPipe, FormsModule, EnergyMixChartComponent],
+  imports: [DatePipe, DecimalPipe, FormsModule, BookingPreviewComponent, EnergyMixChartComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
 })
