@@ -31,11 +31,14 @@ export class AuthService {
   }
 
   restoreSession(): void {
+    this.checkingSession.set(true);
+    this.sessionCheckError.set('');
     this.http.get<UserResponse>(`${this.authUrl}/me`, { withCredentials: true }).pipe(
       finalize(() => this.checkingSession.set(false)),
     ).subscribe({
       next: user => this.currentUser.set(user),
       error: (error: HttpErrorResponse) => {
+        this.currentUser.set(null);
         if (error.status !== 401 && error.status !== 404) {
           this.sessionCheckError.set('Could not reach the account service. Please try again.');
         }
