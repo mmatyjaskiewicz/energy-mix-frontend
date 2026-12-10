@@ -1,8 +1,11 @@
 <main class="booking-page">
   <header class="page-heading">
-    <a class="back-link" routerLink="/">← Back to dashboard</a>
-    <h1>Book a charger</h1>
-    <p>Choose a charging location, then pick a start time and duration.</p>
+    <div>
+      <a class="back-link" routerLink="/">← Back to dashboard</a>
+      <h1>Book a charger</h1>
+      <p>Choose a charging location, then pick a start time and duration.</p>
+    </div>
+    <app-current-bookings></app-current-bookings>
   </header>
 
   <form class="booking-form" #bookingForm="ngForm" (ngSubmit)="reserve(bookingForm)" [attr.aria-busy]="isSubmitting()">

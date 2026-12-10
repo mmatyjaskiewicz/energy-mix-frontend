@@ -6,6 +6,7 @@
       <div class="booking-actions">
         @if (auth.user()) {
           <a routerLink="/booking">Book a charger</a>
+          <app-current-bookings></app-current-bookings>
         } @else {
           <a routerLink="/login" aria-describedby="booking-account-note">Sign in</a>
           <span id="booking-account-note">Reservations are for signed-in users.</span>

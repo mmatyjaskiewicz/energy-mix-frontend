@@ -1,0 +1,137 @@
+:host {
+  display: inline-block;
+}
+
+button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--highlight-border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+dialog {
+  width: min(568px, calc(100% - 32px));
+  max-height: min(660px, calc(100dvh - 32px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--highlight-border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 56px #091a1673;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog::backdrop {
+  background: #0a1612a8;
+}
+
+.dialog-heading {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px clamp(16px, 4vw, 24px);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.dialog-heading h2 {
+  font-size: clamp(20px, 5vw, 28px);
+  letter-spacing: -0.035em;
+}
+
+.close-button {
+  min-width: 44px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.dialog-body {
+  padding: clamp(16px, 4vw, 24px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) var(--surface);
+}
+
+.state,
+.time-note {
+  color: var(--muted);
+}
+
+.time-note,
+.feedback,
+.booking-error {
+  margin-bottom: 12px;
+}
+
+.time-note,
+.booking-row p {
+  font-size: 0.9rem;
+}
+
+.booking-error {
+  color: var(--account-error);
+}
+
+.feedback {
+  color: var(--badge-ink);
+}
+
+.booking-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.booking-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-subtle);
+}
+
+.booking-row h3 {
+  font-size: 1rem;
+}
+
+.booking-row p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.booking-time time {
+  display: inline-block;
+}
+
+.cancel-button {
+  border-color: var(--border);
+  color: var(--account-error);
+}

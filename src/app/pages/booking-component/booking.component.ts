@@ -5,6 +5,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
+import { CurrentBookingsComponent } from '../../components/current-bookings/current-bookings.component';
 import { ChargerResponse } from '../../interfaces/charger-response.interface';
 import { ReservationResponse } from '../../interfaces/reservation-response.interface';
 import { AuthService } from '../../services/auth.service';
@@ -13,7 +14,7 @@ import { BookingCalendarComponent } from './booking-calendar/booking-calendar.co
 
 @Component({
   selector: 'app-booking',
-  imports: [BookingCalendarComponent, DatePipe, FormsModule, RouterLink],
+  imports: [BookingCalendarComponent, CurrentBookingsComponent, DatePipe, FormsModule, RouterLink],
   templateUrl: './booking.component.html',
   styleUrl: './booking.component.css',
 })
