@@ -83,6 +83,13 @@ describe('dashboard forecast and charging window', () => {
     expect(root.querySelector('.forecast-card')).toBeNull();
   });
 
+  it('shows that the forecast is rate limited even when Retry-After is unavailable', async () => {
+    http.expectOne({ method: 'GET', url: `${carbonApi}/energy-mix` }).flush(null, { status: 429, statusText: 'Too Many Requests' });
+    await fixture.whenStable();
+
+    expect(root.querySelector('.forecast-state [role="status"]')?.textContent).toBe('Too many requests. Please try again later.');
+  });
+
   it('sends the selected duration and displays the recommendation', async () => {
     http.expectOne({ method: 'GET', url: `${carbonApi}/energy-mix` }).flush([]);
     await fixture.whenStable();

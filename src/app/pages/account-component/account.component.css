@@ -27,9 +27,12 @@ form {
   gap: 16px;
 }
 
-label {
+.account-field {
   display: grid;
   gap: 6px;
+}
+
+label {
   font-weight: 650;
 }
 
@@ -87,4 +90,13 @@ button:disabled {
 .error-message {
   margin-top: 16px;
   color: var(--account-error);
+}
+
+.field-error {
+  color: var(--account-error);
+  font-size: 0.875rem;
+}
+
+.field-error:empty {
+  display: none;
 }

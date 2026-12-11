@@ -96,6 +96,19 @@ describe('current bookings', () => {
     expect(cancel.disabled).toBe(false);
   });
 
+  it('shows the retry delay and keeps the booking when cancellation is rate limited', async () => {
+    open();
+    await loadBookings([upcoming]);
+    root.querySelector<HTMLButtonElement>('.cancel-button')!.click();
+    http.expectOne({ method: 'DELETE', url: `${api}/reservations/${upcoming.id}` }).flush(null, {
+      status: 429, statusText: 'Too Many Requests', headers: { 'Retry-After': '8' },
+    });
+    await fixture.whenStable();
+
+    expect(displayedStarts()).toEqual([upcoming.startsAtUtc]);
+    expect(root.querySelector('[role="alert"]')?.textContent).toBe('Too many requests. Try again in 8 seconds.');
+  });
+
   it('offers a retry when loading fails and shows the empty state after retry', async () => {
     open();
     http.expectOne({ method: 'GET', url: `${api}/chargers` }).flush([charger]);
