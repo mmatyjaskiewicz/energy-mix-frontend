@@ -10,6 +10,7 @@ import { ChargerResponse } from '../../interfaces/charger-response.interface';
 import { ReservationResponse } from '../../interfaces/reservation-response.interface';
 import { AuthService } from '../../services/auth.service';
 import { BookingService } from '../../services/booking.service';
+import { rateLimitMessage } from '../../utils/rate-limit-message';
 import { BookingCalendarComponent } from './booking-calendar/booking-calendar.component';
 
 @Component({
@@ -84,7 +85,7 @@ export class BookingComponent implements OnInit {
           this.auth.restoreSession();
           void this.router.navigate(['/login']);
         } else {
-          this.errorMessage.set(error.error?.error || 'Could not reserve this charger. Please try again.');
+          this.errorMessage.set(rateLimitMessage(error) ?? (error.error?.error || 'Could not reserve this charger. Please try again.'));
         }
       },
     });

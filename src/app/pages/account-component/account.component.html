@@ -12,15 +12,30 @@
       }
 
       <form #accountForm="ngForm" (ngSubmit)="submit(accountForm)" [attr.aria-busy]="isSubmitting()">
-        <label>
-          Username
-          <input name="username" autocomplete="username" [(ngModel)]="username" required>
-        </label>
+        <div class="account-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" #usernameField="ngModel" [(ngModel)]="username"
+                 [minlength]="isRegistering ? usernameMinimum : 0" [pattern]="isRegistering ? nonBlank : ''" [readOnly]="isSubmitting()" required
+                 [attr.aria-describedby]="isRegistering ? 'username-error' : null"
+                 [attr.aria-invalid]="isRegistering && (registrationErrors().Username || (usernameField.touched && usernameField.invalid)) ? 'true' : null"
+                 (ngModelChange)="clearFieldError('Username')">
+          @if (isRegistering) {
+            <p id="username-error" class="field-error" aria-live="polite">{{ fieldError('Username', usernameField, usernameMinimum) }}</p>
+          }
+        </div>
 
-        <label>
-          Password
-          <input name="password" type="password" [attr.autocomplete]="isRegistering ? 'new-password' : 'current-password'" [(ngModel)]="password" required>
-        </label>
+        <div class="account-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" [attr.autocomplete]="isRegistering ? 'new-password' : 'current-password'"
+                 #passwordField="ngModel" [(ngModel)]="password" [readOnly]="isSubmitting()" required
+                 [minlength]="isRegistering ? passwordMinimum : 0" [pattern]="isRegistering ? nonBlank : ''"
+                 [attr.aria-describedby]="isRegistering ? 'password-error' : null"
+                 [attr.aria-invalid]="isRegistering && (registrationErrors().Password || (passwordField.touched && passwordField.invalid)) ? 'true' : null"
+                 (ngModelChange)="clearFieldError('Password')">
+          @if (isRegistering) {
+            <p id="password-error" class="field-error" aria-live="polite">{{ fieldError('Password', passwordField, passwordMinimum) }}</p>
+          }
+        </div>
 
         <button type="submit" [disabled]="accountForm.invalid || isSubmitting()">
           @if (isRegistering) {

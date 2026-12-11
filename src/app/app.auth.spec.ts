@@ -42,14 +42,18 @@ describe('account and session', () => {
     else request.flush(null, { status: 401, statusText: 'Unauthorized' });
   }
 
-  async function submitCredentials(username = user.username): Promise<void> {
+  async function enterCredentials(username: string, enteredPassword: string): Promise<void> {
     const usernameField = root.querySelector<HTMLInputElement>('input[name="username"]')!;
     const passwordField = root.querySelector<HTMLInputElement>('input[name="password"]')!;
     usernameField.value = username;
     usernameField.dispatchEvent(new Event('input'));
-    passwordField.value = password;
+    passwordField.value = enteredPassword;
     passwordField.dispatchEvent(new Event('input'));
     await fixture.whenStable();
+  }
+
+  async function submitCredentials(username = user.username, enteredPassword = password): Promise<void> {
+    await enterCredentials(username, enteredPassword);
     root.querySelector<HTMLButtonElement>('form button[type="submit"]')!.click();
   }
 
@@ -150,5 +154,96 @@ describe('account and session', () => {
     expect(router.url).toBe('/register');
     expect(root.querySelector('[role="alert"]')?.textContent).toContain('Username is already taken.');
     http.expectNone(`${api}/auth/login`);
+  });
+
+  it('validates minimum lengths and blank fields before registration', async () => {
+    restoreSession();
+    await router.navigateByUrl('/register');
+    await fixture.whenStable();
+    await submitCredentials('abc', '12345');
+    root.querySelector('#username')!.dispatchEvent(new Event('blur'));
+    root.querySelector('#password')!.dispatchEvent(new Event('blur'));
+    await fixture.whenStable();
+
+    expect(root.querySelector('#username-error')?.textContent).toContain('at least 4 characters');
+    expect(root.querySelector('#password-error')?.textContent).toContain('at least 6 characters');
+    expect(root.querySelector('#username')?.getAttribute('aria-invalid')).toBe('true');
+    http.expectNone(`${api}/auth/register`);
+
+    await enterCredentials('    ', '      ');
+    expect(root.querySelector('#username-error')?.textContent).toBe('Username is required.');
+    expect(root.querySelector('#password-error')?.textContent).toBe('Password is required.');
+
+    await enterCredentials('test', '123456');
+    expect(root.querySelector<HTMLButtonElement>('button[type="submit"]')?.disabled).toBe(false);
+    expect(root.querySelector('#username-error')?.textContent).toBe('');
+    expect(root.querySelector('#password-error')?.textContent).toBe('');
+  });
+
+  it('shows server validation errors next to their fields and clears each one on edit', async () => {
+    restoreSession();
+    await router.navigateByUrl('/register');
+    await fixture.whenStable();
+    await submitCredentials();
+    http.expectOne({ method: 'POST', url: `${api}/auth/register` }).flush({
+      status: 400,
+      errors: { Username: ['Choose a different username.'], Password: ['Choose a different password.'] },
+    }, { status: 400, statusText: 'Bad Request' });
+    await fixture.whenStable();
+
+    expect(root.querySelector('#username-error')?.textContent).toBe('Choose a different username.');
+    expect(root.querySelector('#password-error')?.textContent).toBe('Choose a different password.');
+    expect(root.querySelector('[role="alert"]')).toBeNull();
+    const username = root.querySelector<HTMLInputElement>('#username')!;
+    username.value = 'another-user';
+    username.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+
+    expect(root.querySelector('#username-error')?.textContent).toBe('');
+    expect(root.querySelector('#password-error')?.textContent).toBe('Choose a different password.');
+  });
+
+  it('allows existing users with shorter credentials to sign in', async () => {
+    restoreSession();
+    await router.navigateByUrl('/login');
+    await fixture.whenStable();
+    await submitCredentials('old', '12345');
+
+    const request = http.expectOne({ method: 'POST', url: `${api}/auth/login` });
+    expect(request.request.body).toEqual({ username: 'old', password: '12345' });
+    request.flush({ ...user, username: 'old' });
+    await loadDashboard();
+  });
+
+  it.each(['login', 'register'])('shows the retry delay when %s is rate limited', async action => {
+    restoreSession();
+    await router.navigateByUrl('/' + action);
+    await fixture.whenStable();
+    await submitCredentials();
+
+    http.expectOne({ method: 'POST', url: `${api}/auth/${action}` }).flush(null, {
+      status: 429, statusText: 'Too Many Requests', headers: { 'Retry-After': '12' },
+    });
+    await fixture.whenStable();
+
+    expect(root.querySelector('[role="alert"]')?.textContent).toBe('Too many requests. Try again in 12 seconds.');
+    expect(router.url).toBe('/' + action);
+  });
+
+  it('preserves the registration confirmation and retry delay if automatic sign-in is limited', async () => {
+    restoreSession();
+    await router.navigateByUrl('/register');
+    await fixture.whenStable();
+    await submitCredentials();
+    http.expectOne({ method: 'POST', url: `${api}/auth/register` }).flush(user, { status: 201, statusText: 'Created' });
+    http.expectOne({ method: 'POST', url: `${api}/auth/login` }).flush(null, {
+      status: 429, statusText: 'Too Many Requests', headers: { 'Retry-After': '1' },
+    });
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/login');
+    expect(root.querySelector('.account-notice')?.textContent).toContain('Account created.');
+    expect(root.querySelector<HTMLInputElement>('#username')?.value).toBe(user.username);
+    expect(root.querySelector('[role="alert"]')?.textContent).toBe('Too many requests. Try again in 1 second.');
   });
 });

@@ -8,6 +8,7 @@ import { ChargerResponse } from '../../interfaces/charger-response.interface';
 import { ReservationResponse } from '../../interfaces/reservation-response.interface';
 import { AuthService } from '../../services/auth.service';
 import { BookingService } from '../../services/booking.service';
+import { rateLimitMessage } from '../../utils/rate-limit-message';
 
 @Component({
   selector: 'app-current-bookings',
@@ -108,7 +109,7 @@ export class CurrentBookingsComponent {
       this.auth.restoreSession();
       void this.router.navigate(['/login']);
     } else {
-      this.errorMessage.set(message);
+      this.errorMessage.set(rateLimitMessage(error) ?? message);
     }
   }
 }
