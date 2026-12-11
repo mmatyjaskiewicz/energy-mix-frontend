@@ -5,6 +5,7 @@ import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, EMPTY, finalize, switchMap } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
+import { rateLimitMessage } from '../../utils/rate-limit-message';
 
 type RegistrationField = 'Username' | 'Password';
 
@@ -17,12 +18,13 @@ type RegistrationField = 'Username' | 'Password';
 export class AccountComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly router = inject(Router);
+  private readonly navigationState = this.router.currentNavigation()?.extras.state;
 
   protected readonly auth = inject(AuthService);
   protected readonly isRegistering = inject(ActivatedRoute).snapshot.data['mode'] === 'register';
-  protected readonly registeredUsername = this.router.currentNavigation()?.extras.state?.['registeredUsername'] as string | undefined;
+  protected readonly registeredUsername = this.navigationState?.['registeredUsername'] as string | undefined;
   protected readonly isSubmitting = signal(false);
-  protected readonly errorMessage = signal('');
+  protected readonly errorMessage = signal((this.navigationState?.['signInError'] as string | undefined) ?? '');
   protected readonly registrationErrors = signal<Partial<Record<RegistrationField, string>>>({});
   protected readonly usernameMinimum = 4;
   protected readonly passwordMinimum = 6;
@@ -40,8 +42,11 @@ export class AccountComponent {
     const request = this.isRegistering
       ? this.auth.register(username, password).pipe(
         switchMap(user => this.auth.login(user.username, password).pipe(
-          catchError(() => {
-            void this.router.navigate(['/login'], { replaceUrl: true, state: { registeredUsername: user.username } });
+          catchError((error: HttpErrorResponse) => {
+            void this.router.navigate(['/login'], {
+              replaceUrl: true,
+              state: { registeredUsername: user.username, signInError: rateLimitMessage(error) },
+            });
             return EMPTY;
           }),
         )),
@@ -56,6 +61,12 @@ export class AccountComponent {
         void this.router.navigate(['/'], { replaceUrl: true });
       },
       error: (error: HttpErrorResponse) => {
+        const limitMessage = rateLimitMessage(error);
+        if (limitMessage) {
+          this.errorMessage.set(limitMessage);
+          return;
+        }
+
         if (this.isRegistering) {
           if (error.status === 400 && this.showRegistrationErrors(error)) return;
           this.errorMessage.set(error.status === 409 ? 'Username is already taken.' : 'Could not create your account. Please try again.');

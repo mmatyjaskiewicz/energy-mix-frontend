@@ -1,4 +1,5 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -7,6 +8,7 @@ import { EnergyMixChartComponent } from '../../components/energy-mix-chart/energ
 import { ChargingWindowResponse } from '../../interfaces/charging-window-response.interface';
 import { EnergyMixResponse } from '../../interfaces/energy-mix-response.interface';
 import { EnergyMixService } from '../../services/energy-mix.service';
+import { rateLimitMessage } from '../../utils/rate-limit-message';
 
 @Component({
   selector: 'app-dashboard',
@@ -47,9 +49,9 @@ export class DashboardComponent implements OnInit {
         this.isLoading = false;
         this.cdr.markForCheck();
       },
-      error: () => {
+      error: (error: HttpErrorResponse) => {
         this.isLoading = false;
-        this.energyMixErrorMessage = 'Failed to load energy mix data.';
+        this.energyMixErrorMessage = rateLimitMessage(error) ?? 'Failed to load energy mix data.';
         this.cdr.markForCheck();
       },
     });
@@ -67,8 +69,8 @@ export class DashboardComponent implements OnInit {
         this.isFindingWindow = false;
         this.cdr.markForCheck();
       },
-      error: error => {
-        this.windowErrorMessage = error.error?.error ?? 'An unexpected error occurred.';
+      error: (error: HttpErrorResponse) => {
+        this.windowErrorMessage = rateLimitMessage(error) ?? error.error?.error ?? 'An unexpected error occurred.';
         this.isFindingWindow = false;
         this.cdr.markForCheck();
       },

@@ -214,4 +214,36 @@ describe('account and session', () => {
     request.flush({ ...user, username: 'old' });
     await loadDashboard();
   });
+
+  it.each(['login', 'register'])('shows the retry delay when %s is rate limited', async action => {
+    restoreSession();
+    await router.navigateByUrl('/' + action);
+    await fixture.whenStable();
+    await submitCredentials();
+
+    http.expectOne({ method: 'POST', url: `${api}/auth/${action}` }).flush(null, {
+      status: 429, statusText: 'Too Many Requests', headers: { 'Retry-After': '12' },
+    });
+    await fixture.whenStable();
+
+    expect(root.querySelector('[role="alert"]')?.textContent).toBe('Too many requests. Try again in 12 seconds.');
+    expect(router.url).toBe('/' + action);
+  });
+
+  it('preserves the registration confirmation and retry delay if automatic sign-in is limited', async () => {
+    restoreSession();
+    await router.navigateByUrl('/register');
+    await fixture.whenStable();
+    await submitCredentials();
+    http.expectOne({ method: 'POST', url: `${api}/auth/register` }).flush(user, { status: 201, statusText: 'Created' });
+    http.expectOne({ method: 'POST', url: `${api}/auth/login` }).flush(null, {
+      status: 429, statusText: 'Too Many Requests', headers: { 'Retry-After': '1' },
+    });
+    await fixture.whenStable();
+
+    expect(router.url).toBe('/login');
+    expect(root.querySelector('.account-notice')?.textContent).toContain('Account created.');
+    expect(root.querySelector<HTMLInputElement>('#username')?.value).toBe(user.username);
+    expect(root.querySelector('[role="alert"]')?.textContent).toBe('Too many requests. Try again in 1 second.');
+  });
 });
