@@ -2,6 +2,8 @@
 
 Frontend aplikacji Energy Mix do przeglądania prognoz miksu energetycznego w Wielkiej Brytanii, wyznaczania czystych okien ładowania oraz rezerwowania ładowarek.
 
+> **Wdrożona aplikacja:** [Otwórz Energy Mix](https://energy-mix-frontend-hn7h.onrender.com)
+
 ## Stack technologiczny
 
 - Angular 21 i TypeScript
@@ -42,7 +44,7 @@ npm ci
 npm start
 ```
 
-Serwer developerski uruchomi aplikację pod adresem [http://localhost:4200](http://localhost:4200). Pełny lokalny stos, razem z backendem i PostgreSQL, najłatwiej uruchomić przez Compose z repozytorium backendu.
+Serwer developerski uruchomi aplikację pod adresem [http://localhost:4200](http://localhost:4200). Pełny lokalny stos, razem z backendem i PostgreSQL, najlepiej uruchomić zgodnie z instrukcją w [repozytorium backendu](https://github.com/mmatyjaskiewicz/energy-mix-backend): sklonuj backend i wykonaj w nim `docker compose up --build`.
 
 ## Testy i build
 
