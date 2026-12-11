@@ -1,10 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormsModule, NgForm } from '@angular/forms';
+import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, EMPTY, finalize, switchMap } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
+
+type RegistrationField = 'Username' | 'Password';
 
 @Component({
   selector: 'app-account',
@@ -21,6 +23,10 @@ export class AccountComponent {
   protected readonly registeredUsername = this.router.currentNavigation()?.extras.state?.['registeredUsername'] as string | undefined;
   protected readonly isSubmitting = signal(false);
   protected readonly errorMessage = signal('');
+  protected readonly registrationErrors = signal<Partial<Record<RegistrationField, string>>>({});
+  protected readonly usernameMinimum = 4;
+  protected readonly passwordMinimum = 6;
+  protected readonly nonBlank = /\S/;
   protected username = this.registeredUsername ?? '';
   protected password = '';
 
@@ -28,6 +34,7 @@ export class AccountComponent {
     if (form.invalid || this.isSubmitting() || this.auth.isCheckingSession()) return;
 
     this.errorMessage.set('');
+    this.registrationErrors.set({});
     this.isSubmitting.set(true);
     const { username, password } = this;
     const request = this.isRegistering
@@ -50,11 +57,39 @@ export class AccountComponent {
       },
       error: (error: HttpErrorResponse) => {
         if (this.isRegistering) {
+          if (error.status === 400 && this.showRegistrationErrors(error)) return;
           this.errorMessage.set(error.status === 409 ? 'Username is already taken.' : 'Could not create your account. Please try again.');
         } else {
           this.errorMessage.set(error.status === 401 ? 'Incorrect username or password.' : 'Could not sign in. Please try again.');
         }
       },
     });
+  }
+
+  protected fieldError(field: RegistrationField, input: NgModel, minimum: number): string | undefined {
+    const apiError = this.registrationErrors()[field];
+    if (apiError || !input.touched) return apiError;
+    if (input.hasError('required') || input.hasError('pattern')) return `${field} is required.`;
+    if (input.hasError('minlength')) return `${field} must be at least ${minimum} characters.`;
+    return undefined;
+  }
+
+  protected clearFieldError(field: RegistrationField): void {
+    if (this.registrationErrors()[field]) {
+      this.registrationErrors.update(errors => ({ ...errors, [field]: undefined }));
+    }
+  }
+
+  private showRegistrationErrors(error: HttpErrorResponse): boolean {
+    const fields = error.error?.errors;
+    const username = fields?.Username?.[0];
+    const password = fields?.Password?.[0];
+    if (typeof username !== 'string' && typeof password !== 'string') return false;
+
+    this.registrationErrors.set({
+      Username: typeof username === 'string' ? username : undefined,
+      Password: typeof password === 'string' ? password : undefined,
+    });
+    return true;
   }
 }

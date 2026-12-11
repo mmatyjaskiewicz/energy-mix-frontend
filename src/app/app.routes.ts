@@ -3,8 +3,9 @@ import { toObservable } from '@angular/core/rxjs-interop';
 import { Router, Routes } from '@angular/router';
 import { filter, map, take } from 'rxjs';
 import {DashboardComponent} from './pages/dashboard-component/dashboard.component';
-import { AccountComponent } from './pages/account-component/account.component';
 import { AuthService } from './services/auth.service';
+
+const loadAccount = () => import('./pages/account-component/account.component').then(module => module.AccountComponent);
 
 export const routes: Routes = [
   {
@@ -13,11 +14,11 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    component: AccountComponent,
+    loadComponent: loadAccount,
   },
   {
     path: 'register',
-    component: AccountComponent,
+    loadComponent: loadAccount,
     data: { mode: 'register' },
   },
   {
