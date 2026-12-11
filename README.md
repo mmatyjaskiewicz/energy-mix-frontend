@@ -1,31 +1,33 @@
 # Energy Mix — frontend
 
-Frontend aplikacji Energy Mix do przeglądania prognoz miksu energetycznego w Wielkiej Brytanii, wyznaczania czystych okien ładowania oraz rezerwowania ładowarek.
+The frontend for Energy Mix displays UK electricity generation forecasts, calculates clean charging windows, and lets signed-in users book chargers.
 
-> **Wdrożona aplikacja:** [Otwórz Energy Mix](https://energy-mix-frontend-hn7h.onrender.com)
+> **Live application:** [Open Energy Mix](https://energy-mix-frontend-hn7h.onrender.com)
 
-## Stack technologiczny
+This repository includes an [`AGENTS.md`](AGENTS.md) file with repository-specific contribution guidance, including branch and merge rules.
 
-- Angular 21 i TypeScript
-- RxJS i Angular HttpClient
+## Tech stack
+
+- Angular 21 and TypeScript
+- RxJS and Angular HttpClient
 - Chart.js
 - Vitest
-- Nginx i Docker do uruchamiania wersji kontenerowej
+- Nginx and Docker for the containerized version
 
-## Funkcjonalności
+## Features
 
-- Dashboard z trzydniową prognozą miksu energetycznego i wykresami źródeł energii
-- Wyliczanie optymalnego okna ładowania na podstawie udziału czystej energii
-- Rejestracja, logowanie i wylogowanie użytkownika
-- Przywracanie sesji użytkownika na podstawie ciasteczka JWT HttpOnly
-- Lista ładowarek i tworzenie rezerwacji dla zalogowanych użytkowników
-- Podgląd i anulowanie własnych rezerwacji
-- Przełączanie motywu jasnego i ciemnego
-- Responsywny interfejs
+- Dashboard with a three-day energy mix forecast and generation charts
+- Recommended charging windows based on clean energy percentages
+- User registration, login, and logout
+- Session restoration using an HttpOnly JWT cookie
+- Charger catalog and authenticated reservations
+- View and cancel your reservations
+- Light and dark themes
+- Responsive layout
 
-## Uruchamianie frontendu w Dockerze
+## Run the frontend in Docker
 
-Wymagany jest Docker z Docker Compose v2.
+You need Docker with Docker Compose v2.
 
 ```powershell
 git clone https://github.com/mmatyjaskiewicz/energy-mix-frontend.git
@@ -33,33 +35,33 @@ cd energy-mix-frontend
 docker compose up --build
 ```
 
-Aplikacja będzie dostępna pod adresem [http://localhost:4200](http://localhost:4200). Ten Compose uruchamia wyłącznie frontend. Domyślnie wysyła żądania API do wdrożonego backendu; można zmienić adres przez zmienną `API_UPSTREAM`. Frontend nie wymaga pliku `.env` ani sekretów.
+The app is available at [http://localhost:4200](http://localhost:4200). This Compose setup starts only the frontend and sends API requests to the deployed backend by default. Override the backend URL with the `API_UPSTREAM` variable if needed. The frontend does not require a `.env` file or secrets.
 
-## Lokalne uruchomienie developerskie
+## Run the frontend for development
 
-Wymagane są Node.js zgodny z Angular 21 oraz npm. Proxy developerskie przekazuje żądania `/api` do backendu działającego pod `http://localhost:8080`.
+You need a Node.js version supported by Angular 21 and npm. The development proxy forwards `/api` requests to a backend running at `http://localhost:8080`.
 
 ```powershell
 npm ci
 npm start
 ```
 
-Serwer developerski uruchomi aplikację pod adresem [http://localhost:4200](http://localhost:4200). Pełny lokalny stos, razem z backendem i PostgreSQL, najlepiej uruchomić zgodnie z instrukcją w [repozytorium backendu](https://github.com/mmatyjaskiewicz/energy-mix-backend): sklonuj backend i wykonaj w nim `docker compose up --build`.
+The development server starts at [http://localhost:4200](http://localhost:4200). To run the entire application locally with PostgreSQL, we recommend following the instructions in the [backend repository](https://github.com/mmatyjaskiewicz/energy-mix-backend): clone that repository and run `docker compose up --build` from its directory.
 
-## Testy i build
+## Tests and build
 
 ```powershell
 npm test
 npm run build
 ```
 
-## Struktura API
+## API endpoints
 
-Frontend korzysta z endpointów backendu pod prefiksem `/api`:
+The frontend uses the backend endpoints under the `/api` prefix:
 
-- `GET /api/carbonintensity/energy-mix` — prognoza miksu energetycznego
-- `POST /api/carbonintensity/charging-window` — optymalne okno ładowania
-- `GET /api/chargers` — dostępne ładowarki
-- `POST /api/auth/register` i `POST /api/auth/login` — rejestracja i logowanie
-- `GET /api/auth/me` i `POST /api/auth/logout` — sesja użytkownika
-- `GET /api/reservations`, `POST /api/reservations` i `DELETE /api/reservations/{id}` — rezerwacje
+- `GET /api/carbonintensity/energy-mix` — energy mix forecast
+- `POST /api/carbonintensity/charging-window` — recommended charging window
+- `GET /api/chargers` — available chargers
+- `POST /api/auth/register` and `POST /api/auth/login` — registration and login
+- `GET /api/auth/me` and `POST /api/auth/logout` — user session
+- `GET /api/reservations`, `POST /api/reservations`, and `DELETE /api/reservations/{id}` — reservations
