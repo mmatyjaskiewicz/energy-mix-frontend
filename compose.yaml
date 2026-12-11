@@ -1,0 +1,7 @@
+services:
+  frontend:
+    build: .
+    ports:
+      - "127.0.0.1:4200:80"
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-https://energy-mix-backend-us4z.onrender.com}
