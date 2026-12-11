@@ -19,18 +19,20 @@
       } @else if (!chargers().length) {
         <p class="panel-note">There are no charging locations to book right now.</p>
       } @else {
-        <fieldset class="charger-list" aria-labelledby="chargers-title" [disabled]="isSubmitting()">
-          @for (charger of chargers(); track charger.id) {
-            <label class="charger-option">
-              <span class="charger-icon" aria-hidden="true"></span>
-              <span class="charger-text">
-                <strong>{{ charger.name }}</strong>
-                <span>{{ charger.location }}</span>
-              </span>
-              <input type="radio" name="charger" [value]="charger.id" [(ngModel)]="chargerId" required>
-            </label>
-          }
-        </fieldset>
+        <div class="charger-scroll" tabindex="0" role="region" aria-labelledby="chargers-title">
+          <fieldset class="charger-list" aria-labelledby="chargers-title" [disabled]="isSubmitting()">
+            @for (charger of chargers(); track charger.id) {
+              <label class="charger-option">
+                <span class="charger-icon" aria-hidden="true"></span>
+                <span class="charger-text">
+                  <strong>{{ charger.name }}</strong>
+                  <span>{{ charger.location }}</span>
+                </span>
+                <input type="radio" name="charger" [value]="charger.id" [(ngModel)]="chargerId" required>
+              </label>
+            }
+          </fieldset>
+        </div>
       }
     </section>
 
