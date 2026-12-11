@@ -1,1 +1,21 @@
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" routerLink="/">Energy <span>Mix</span></a>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="themeLabel()" [title]="themeLabel()">
+        <span class="theme-icon" aria-hidden="true">{{ theme() === 'dark' ? '☀︎' : '☾' }}</span>
+        <span class="theme-label" aria-hidden="true">{{ themeLabel() }}</span>
+      </button>
+      @if (auth.user()) {
+        <button class="sign-in" type="button" (click)="signOut()" [disabled]="isSigningOut()">Sign out</button>
+      } @else if (!auth.isCheckingSession()) {
+        <a class="sign-in" routerLink="/login">Sign in</a>
+      }
+    </div>
+  </nav>
+  @if (signOutError()) {
+    <p class="sign-out-error" role="alert">{{ signOutError() }}</p>
+  }
+</header>
 <router-outlet></router-outlet>
+<footer class="site-footer">© {{ year }} Maksym Matyjaśkiewicz</footer>

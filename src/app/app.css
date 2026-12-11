@@ -1,0 +1,118 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  max-width: var(--page-width);
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 12px clamp(16px, 4vw, 36px);
+}
+
+.brand {
+  justify-self: start;
+  color: var(--ink);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 750;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1vw, 12px);
+  justify-self: end;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.theme-icon {
+  color: var(--accent);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.sign-in {
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+button.sign-in {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sign-out-error {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 36px) 12px;
+  color: var(--account-error);
+  text-align: right;
+}
+
+.sign-in:hover,
+.theme-toggle:hover {
+  background: var(--surface-hover);
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 18px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 540px) {
+  .site-nav {
+    gap: 8px;
+    min-height: 68px;
+  }
+
+  .theme-label {
+    display: none;
+  }
+}

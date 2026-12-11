@@ -1,107 +1,77 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Chart } from 'chart.js/auto';
+import { DatePipe, DecimalPipe } from '@angular/common';
+import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { BookingPreviewComponent } from '../../components/booking-preview/booking-preview.component';
+import { EnergyMixChartComponent } from '../../components/energy-mix-chart/energy-mix-chart.component';
+import { ChargingWindowResponse } from '../../interfaces/charging-window-response.interface';
 import { EnergyMixResponse } from '../../interfaces/energy-mix-response.interface';
 import { EnergyMixService } from '../../services/energy-mix.service';
-import { ChargingWindowResponse } from '../../interfaces/charging-window-response.interface';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dashboard',
-  standalone: true,
-  imports: [ CommonModule, FormsModule ],
+  imports: [DatePipe, DecimalPipe, FormsModule, BookingPreviewComponent, EnergyMixChartComponent],
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css'],
+  styleUrl: './dashboard.component.css',
 })
-
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+  protected readonly durations = [1, 2, 3, 4, 5, 6];
 
   energyMixes: EnergyMixResponse[] = [];
-
+  cleanestDate?: string;
   hours = 1;
-
   chargingWindow?: ChargingWindowResponse;
-
   windowErrorMessage = '';
-
   energyMixErrorMessage = '';
-
   isLoading = false;
+  isFindingWindow = false;
 
   constructor(private energyMixService: EnergyMixService, private cdr: ChangeDetectorRef) { }
 
   ngOnInit(): void {
-    this.isLoading = true;
+    this.loadForecast();
+  }
 
-    this.energyMixService.getEnergyMix().subscribe({
-      next: (data: EnergyMixResponse[]) => {
+  loadForecast(): void {
+    if (this.isLoading) return;
+
+    this.isLoading = true;
+    this.energyMixErrorMessage = '';
+    this.energyMixService.getEnergyMix().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: data => {
         this.energyMixes = data;
-        this.createCharts();
+        this.cleanestDate = data.length > 1
+          ? data.reduce((best, day) => day.cleanEnergyPercentage > best.cleanEnergyPercentage ? day : best).date
+          : undefined;
         this.isLoading = false;
-        this.cdr.detectChanges();
+        this.cdr.markForCheck();
       },
       error: () => {
         this.isLoading = false;
         this.energyMixErrorMessage = 'Failed to load energy mix data.';
-        this.cdr.detectChanges();
-      }
-    });
-  }
-
-  private createCharts(): void {
-    setTimeout(() => {
-      this.energyMixes.forEach((mix, index) => {
-
-        const canvas = document.getElementById(`chart${index}`) as HTMLCanvasElement;
-
-        if (!canvas) {
-          console.error(`chart${index} not found.`);
-          return;
-        }
-
-        new Chart(canvas, {
-          type: 'pie',
-          data: {
-            labels: mix.sources.map(x => x.fuel),
-            datasets: [{
-              data: mix.sources.map(x => x.averagePercentage)
-            }]
-          },
-          options: {
-            plugins: {
-              legend: {
-                display: true,
-                position: 'left',
-                labels:{
-                  color: '#ffffff'
-                }
-              }
-            }
-          }
-        });
-
-      });
+        this.cdr.markForCheck();
+      },
     });
   }
 
   findChargingWindow(): void {
+    if (this.isFindingWindow) return;
 
     this.windowErrorMessage = '';
-
-    this.energyMixService
-      .getChargingWindow(this.hours)
-      .subscribe({
-        next: response => {
-          this.chargingWindow = response;
-          this.cdr.detectChanges();
-          console.log(response);
-        },
-        error: error => {
-          this.chargingWindow = undefined;
-          this.windowErrorMessage = error.error.error ?? "An unexpected error occurred.";
-          this.cdr.detectChanges();
-          console.error(error);
-        }
-      });
+    this.chargingWindow = undefined;
+    this.isFindingWindow = true;
+    this.energyMixService.getChargingWindow(this.hours).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: response => {
+        this.chargingWindow = response;
+        this.isFindingWindow = false;
+        this.cdr.markForCheck();
+      },
+      error: error => {
+        this.windowErrorMessage = error.error?.error ?? 'An unexpected error occurred.';
+        this.isFindingWindow = false;
+        this.cdr.markForCheck();
+      },
+    });
   }
 }
