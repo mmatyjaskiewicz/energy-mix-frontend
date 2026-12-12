@@ -1,0 +1,36 @@
+.forecast-card {
+  padding: clamp(14px, 2vw, 20px);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface);
+}
+
+.forecast-highlight {
+  border-color: var(--highlight-border);
+}
+
+.forecast-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.forecast-card-heading h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.cleanest-label {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--badge-background);
+  color: var(--badge-ink);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
