@@ -4,6 +4,7 @@ import { Component, input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { environment } from '../../../environments/environment';
+import { EnergyMixCardComponent } from '../../components/energy-mix-card/energy-mix-card.component';
 import { EnergyMixChartComponent } from '../../components/energy-mix-chart/energy-mix-chart.component';
 import { EnergySourceResponse } from '../../interfaces/energy-source-response.interface';
 import { DashboardComponent } from './dashboard.component';
@@ -29,7 +30,7 @@ describe('dashboard forecast and charging window', () => {
     TestBed.configureTestingModule({
       imports: [DashboardComponent],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
-    }).overrideComponent(DashboardComponent, {
+    }).overrideComponent(EnergyMixCardComponent, {
       remove: { imports: [EnergyMixChartComponent] },
       add: { imports: [EnergyMixChartStub] },
     });

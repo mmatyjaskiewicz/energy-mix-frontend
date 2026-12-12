@@ -20,6 +20,7 @@ describe('current bookings', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-07-03T12:00:00Z'));
+    vi.spyOn(window, 'confirm').mockReturnValue(true);
     TestBed.configureTestingModule({
       imports: [CurrentBookingsComponent],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -36,6 +37,7 @@ describe('current bookings', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.restoreAllMocks();
     http.verify();
   });
 
@@ -64,6 +66,17 @@ describe('current bookings', () => {
 
     expect(displayedStarts()).toEqual([ongoing.startsAtUtc, upcoming.startsAtUtc]);
     expect(root.querySelector('.booking-row')?.textContent).toContain(charger.location);
+  });
+
+  it('keeps the booking when cancellation is dismissed', async () => {
+    vi.mocked(window.confirm).mockReturnValueOnce(false);
+    open();
+    await loadBookings([upcoming]);
+    root.querySelector<HTMLButtonElement>('.cancel-button')!.click();
+
+    expect(window.confirm).toHaveBeenCalledOnce();
+    http.expectNone({ method: 'DELETE', url: `${api}/reservations/${upcoming.id}` });
+    expect(displayedStarts()).toEqual([upcoming.startsAtUtc]);
   });
 
   it('removes only the selected booking after the API confirms cancellation', async () => {

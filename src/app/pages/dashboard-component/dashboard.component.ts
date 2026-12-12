@@ -4,7 +4,7 @@ import { ChangeDetectorRef, Component, DestroyRef, OnInit, inject } from '@angul
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { BookingPreviewComponent } from '../../components/booking-preview/booking-preview.component';
-import { EnergyMixChartComponent } from '../../components/energy-mix-chart/energy-mix-chart.component';
+import { EnergyMixCardComponent } from '../../components/energy-mix-card/energy-mix-card.component';
 import { ChargingWindowResponse } from '../../interfaces/charging-window-response.interface';
 import { EnergyMixResponse } from '../../interfaces/energy-mix-response.interface';
 import { EnergyMixService } from '../../services/energy-mix.service';
@@ -12,7 +12,7 @@ import { rateLimitMessage } from '../../utils/rate-limit-message';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DatePipe, DecimalPipe, FormsModule, BookingPreviewComponent, EnergyMixChartComponent],
+  imports: [DatePipe, DecimalPipe, FormsModule, BookingPreviewComponent, EnergyMixCardComponent],
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
 })
