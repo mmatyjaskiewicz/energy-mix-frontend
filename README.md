@@ -1,8 +1,8 @@
 # Energy Mix - frontend
 
-The frontend for Energy Mix displays UK electricity generation forecasts, calculates clean charging windows, and lets signed-in users book chargers.
+[Live application](https://energy-mix-frontend-hn7h.onrender.com) | [Backend repository](https://github.com/mmatyjaskiewicz/energy-mix-backend)
 
-> **Live application:** [Open Energy Mix](https://energy-mix-frontend-hn7h.onrender.com)
+The frontend for Energy Mix displays UK electricity generation forecasts, calculates clean charging windows, and lets signed-in users book chargers.
 
 ## Tech stack
 
