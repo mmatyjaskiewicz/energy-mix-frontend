@@ -137,7 +137,25 @@ dialog::backdrop {
   display: inline-block;
 }
 
-.cancel-button {
+.cancel-button,
+.confirm-cancel-button {
   border-color: var(--border);
   color: var(--account-error);
+}
+
+.cancellation-confirmation {
+  flex-basis: 100%;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.confirmation-actions button {
+  flex: 1 1 8rem;
 }
