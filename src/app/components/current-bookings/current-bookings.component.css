@@ -152,7 +152,10 @@ dialog::backdrop {
 .confirmation-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: 8px;
   margin-top: 10px;
+}
+
+.confirmation-actions button {
+  flex: 1 1 8rem;
 }
