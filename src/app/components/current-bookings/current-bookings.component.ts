@@ -78,6 +78,7 @@ export class CurrentBookingsComponent {
 
   protected cancel(id: string): void {
     if (this.cancelling()) return;
+    if (!window.confirm('Are you sure you want to cancel this booking?')) return;
 
     this.errorMessage.set('');
     this.feedback.set('');

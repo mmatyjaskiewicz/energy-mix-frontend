@@ -1,0 +1,11 @@
+@let day = mix();
+
+<article class="forecast-card" [class.forecast-highlight]="isCleanest()">
+  <header class="forecast-card-heading">
+    <h3>{{ day.date | date:'EEE, d MMM' }}</h3>
+    @if (isCleanest()) {
+      <span class="cleanest-label">Cleanest day</span>
+    }
+  </header>
+  <app-energy-mix-chart [sources]="day.sources" [cleanEnergyPercentage]="day.cleanEnergyPercentage"></app-energy-mix-chart>
+</article>

@@ -70,15 +70,7 @@
 
       <div class="forecast-cards" tabindex="0" role="region" aria-label="Daily energy mix">
         @for (mix of energyMixes; track mix.date) {
-          <article class="forecast-card" [class.forecast-highlight]="mix.date === cleanestDate">
-            <header class="forecast-card-heading">
-              <h3>{{ mix.date | date:'EEE, d MMM' }}</h3>
-              @if (mix.date === cleanestDate) {
-                <span class="cleanest-label">Cleanest day</span>
-              }
-            </header>
-            <app-energy-mix-chart [sources]="mix.sources" [cleanEnergyPercentage]="mix.cleanEnergyPercentage"></app-energy-mix-chart>
-          </article>
+          <app-energy-mix-card [mix]="mix" [isCleanest]="mix.date === cleanestDate"></app-energy-mix-card>
         }
       </div>
     }
