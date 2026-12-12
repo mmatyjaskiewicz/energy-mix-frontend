@@ -27,7 +27,7 @@ export class BookingComponent implements OnInit {
 
   protected readonly durations = [1, 2, 3, 4, 5, 6];
   protected readonly clockHours = Array.from({ length: 24 }, (_, hour) => String(hour).padStart(2, '0'));
-  protected readonly clockMinutes = Array.from({ length: 60 }, (_, minute) => String(minute).padStart(2, '0'));
+  protected readonly clockMinutes = Array.from({ length: 12 }, (_, slot) => String(slot * 5).padStart(2, '0'));
   protected readonly chargers = signal<ChargerResponse[]>([]);
   protected readonly bookingDate = signal('');
   protected readonly chargerId = signal('');
