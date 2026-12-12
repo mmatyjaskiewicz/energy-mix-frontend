@@ -1,10 +1,8 @@
-# Energy Mix — frontend
+# Energy Mix - frontend
 
 The frontend for Energy Mix displays UK electricity generation forecasts, calculates clean charging windows, and lets signed-in users book chargers.
 
 > **Live application:** [Open Energy Mix](https://energy-mix-frontend-hn7h.onrender.com)
-
-This repository includes an [`AGENTS.md`](AGENTS.md) file with repository-specific contribution guidance, including branch and merge rules.
 
 ## Tech stack
 
@@ -24,6 +22,10 @@ This repository includes an [`AGENTS.md`](AGENTS.md) file with repository-specif
 - View and cancel your reservations
 - Light and dark themes
 - Responsive layout
+
+## Run the full application locally
+
+For the full local setup, follow the [instructions in the backend repository](https://github.com/mmatyjaskiewicz/energy-mix-backend#run-the-full-application-locally). Its Docker Compose setup starts the frontend, API, and PostgreSQL together.
 
 ## Run the frontend in Docker
 
@@ -46,7 +48,7 @@ npm ci
 npm start
 ```
 
-The development server starts at [http://localhost:4200](http://localhost:4200). To run the entire application locally with PostgreSQL, we recommend following the instructions in the [backend repository](https://github.com/mmatyjaskiewicz/energy-mix-backend): clone that repository and run `docker compose up --build` from its directory.
+The development server starts at [http://localhost:4200](http://localhost:4200).
 
 ## Tests and build
 
@@ -59,9 +61,13 @@ npm run build
 
 The frontend uses the backend endpoints under the `/api` prefix:
 
-- `GET /api/carbonintensity/energy-mix` — energy mix forecast
-- `POST /api/carbonintensity/charging-window` — recommended charging window
-- `GET /api/chargers` — available chargers
-- `POST /api/auth/register` and `POST /api/auth/login` — registration and login
-- `GET /api/auth/me` and `POST /api/auth/logout` — user session
-- `GET /api/reservations`, `POST /api/reservations`, and `DELETE /api/reservations/{id}` — reservations
+- `GET /api/carbonintensity/energy-mix` - energy mix forecast
+- `POST /api/carbonintensity/charging-window` - recommended charging window
+- `GET /api/chargers` - available chargers
+- `POST /api/auth/register` and `POST /api/auth/login` - registration and login
+- `GET /api/auth/me` and `POST /api/auth/logout` - user session
+- `GET /api/reservations`, `POST /api/reservations`, and `DELETE /api/reservations/{id}` - reservations
+
+## Contributing
+
+See [`AGENTS.md`](AGENTS.md) for this repository's branch and merge rules.

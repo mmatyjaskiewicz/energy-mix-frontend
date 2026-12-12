@@ -33,9 +33,18 @@
                   <time [attr.datetime]="booking.endsAtUtc">{{ booking.endsAtUtc | date:'EEE, d MMM, HH:mm' }}</time>
                 </p>
               </div>
-              <button class="cancel-button" type="button" [attr.aria-label]="'Cancel booking for ' + (charger?.name ?? ('charger ' + booking.chargerId.slice(0, 8))) + ', ' + (booking.startsAtUtc | date:'EEE, d MMM, HH:mm')" [disabled]="cancelling() !== null" (click)="cancel(booking.id)">
+              <button #cancelTrigger class="cancel-button" type="button" [attr.aria-label]="'Cancel booking for ' + (charger?.name ?? ('charger ' + booking.chargerId.slice(0, 8))) + ', ' + (booking.startsAtUtc | date:'EEE, d MMM, HH:mm')" [attr.aria-expanded]="pendingCancellation() === booking.id" [disabled]="cancelling() !== null" (click)="toggleCancellation(booking.id)">
                 {{ cancelling() === booking.id ? 'Cancelling…' : 'Cancel' }}
               </button>
+              @if (pendingCancellation() === booking.id) {
+                <div class="cancellation-confirmation">
+                  <p role="alert">Are you sure you want to cancel this booking?</p>
+                  <div class="confirmation-actions">
+                    <button class="keep-booking-button" type="button" (click)="dismissCancellation(cancelTrigger)">Keep booking</button>
+                    <button class="confirm-cancel-button" type="button" (click)="confirmCancellation(booking.id)">Cancel booking</button>
+                  </div>
+                </div>
+              }
             </li>
           }
         </ul>

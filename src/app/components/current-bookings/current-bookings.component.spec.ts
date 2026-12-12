@@ -20,7 +20,6 @@ describe('current bookings', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-07-03T12:00:00Z'));
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
     TestBed.configureTestingModule({
       imports: [CurrentBookingsComponent],
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -37,7 +36,6 @@ describe('current bookings', () => {
 
   afterEach(() => {
     vi.useRealTimers();
-    vi.restoreAllMocks();
     http.verify();
   });
 
@@ -57,6 +55,13 @@ describe('current bookings', () => {
     return Array.from(root.querySelectorAll('.booking-row time:first-of-type'), time => time.getAttribute('datetime'));
   }
 
+  async function confirmCancellation(): Promise<void> {
+    root.querySelector<HTMLButtonElement>('.cancel-button')!.click();
+    await fixture.whenStable();
+    http.expectNone(request => request.method === 'DELETE');
+    root.querySelector<HTMLButtonElement>('.confirm-cancel-button')!.click();
+  }
+
   it('loads bookings only when opened and shows ongoing and upcoming reservations', async () => {
     http.expectNone(`${api}/reservations`);
     open();
@@ -69,12 +74,16 @@ describe('current bookings', () => {
   });
 
   it('keeps the booking when cancellation is dismissed', async () => {
-    vi.mocked(window.confirm).mockReturnValueOnce(false);
     open();
     await loadBookings([upcoming]);
     root.querySelector<HTMLButtonElement>('.cancel-button')!.click();
+    await fixture.whenStable();
 
-    expect(window.confirm).toHaveBeenCalledOnce();
+    expect(root.querySelector('.cancellation-confirmation')?.textContent).toContain('Are you sure you want to cancel this booking?');
+    root.querySelector<HTMLButtonElement>('.keep-booking-button')!.click();
+    await fixture.whenStable();
+
+    expect(root.querySelector('.cancellation-confirmation')).toBeNull();
     http.expectNone({ method: 'DELETE', url: `${api}/reservations/${upcoming.id}` });
     expect(displayedStarts()).toEqual([upcoming.startsAtUtc]);
   });
@@ -82,7 +91,7 @@ describe('current bookings', () => {
   it('removes only the selected booking after the API confirms cancellation', async () => {
     open();
     await loadBookings([ongoing, upcoming]);
-    root.querySelector<HTMLButtonElement>('.cancel-button')!.click();
+    await confirmCancellation();
     const request = http.expectOne({ method: 'DELETE', url: `${api}/reservations/${ongoing.id}` });
     expect(request.request.withCredentials).toBe(true);
     await fixture.whenStable();
@@ -100,7 +109,7 @@ describe('current bookings', () => {
     open();
     await loadBookings([upcoming]);
     const cancel = root.querySelector<HTMLButtonElement>('.cancel-button')!;
-    cancel.click();
+    await confirmCancellation();
     http.expectOne({ method: 'DELETE', url: `${api}/reservations/${upcoming.id}` }).flush(null, { status: 503, statusText: 'Service Unavailable' });
     await fixture.whenStable();
 
@@ -112,7 +121,7 @@ describe('current bookings', () => {
   it('shows the retry delay and keeps the booking when cancellation is rate limited', async () => {
     open();
     await loadBookings([upcoming]);
-    root.querySelector<HTMLButtonElement>('.cancel-button')!.click();
+    await confirmCancellation();
     http.expectOne({ method: 'DELETE', url: `${api}/reservations/${upcoming.id}` }).flush(null, {
       status: 429, statusText: 'Too Many Requests', headers: { 'Retry-After': '8' },
     });

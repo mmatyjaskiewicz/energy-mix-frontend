@@ -28,6 +28,7 @@ export class CurrentBookingsComponent {
   protected readonly bookings = signal<ReservationResponse[] | null>(null);
   protected readonly chargers = signal<ChargerResponse[]>([]);
   protected readonly isLoading = signal(false);
+  protected readonly pendingCancellation = signal<string | null>(null);
   protected readonly cancelling = signal<string | null>(null);
   protected readonly feedback = signal('');
   protected readonly errorMessage = signal('');
@@ -42,6 +43,7 @@ export class CurrentBookingsComponent {
   }
 
   protected restoreFocus(): void {
+    this.pendingCancellation.set(null);
     this.trigger().nativeElement.focus();
   }
 
@@ -76,12 +78,22 @@ export class CurrentBookingsComponent {
     return this.chargers().find(charger => charger.id === id);
   }
 
-  protected cancel(id: string): void {
-    if (this.cancelling()) return;
-    if (!window.confirm('Are you sure you want to cancel this booking?')) return;
+  protected toggleCancellation(id: string): void {
+    this.pendingCancellation.update(pending => pending === id ? null : id);
+  }
 
+  protected dismissCancellation(trigger: HTMLButtonElement): void {
+    this.pendingCancellation.set(null);
+    trigger.focus();
+  }
+
+  protected confirmCancellation(id: string): void {
+    if (this.cancelling() || this.pendingCancellation() !== id) return;
+
+    this.pendingCancellation.set(null);
     this.errorMessage.set('');
     this.feedback.set('');
+    this.closeButton().nativeElement.focus();
     this.cancelling.set(id);
     this.bookingService.cancelReservation(id).pipe(
       takeUntilDestroyed(this.destroyRef),
